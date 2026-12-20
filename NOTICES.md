@@ -2384,7 +2384,7 @@ memset - fill memory with a constant byte
 SPDX-License-Identifier: MIT
 ~~~~~~~~
 
-Applies to: Rust standard library 1.94.0 (macOS targets); addr2line 0.25.1 (Rust standard library, macOS targets); cfg-if 1.0.4 (Rust standard library, macOS targets); gimli 0.32.3 (Rust standard library, macOS targets); hashbrown 0.16.1 (Rust standard library, macOS targets); object 0.37.3 (Rust standard library, macOS targets); rustc-demangle 0.1.26 (Rust standard library, macOS targets); Rust standard library 1.99.1 (Linux targets); addr2line 0.27.1 (Rust standard library, Linux targets); cfg-if 1.0.4 (Rust standard library, Linux targets); gimli 0.34.0 (Rust standard library, Linux targets); hashbrown 0.17.1 (Rust standard library, Linux targets); object 0.39.1 (Rust standard library, Linux targets); rustc-demangle 0.1.28 (Rust standard library, Linux targets); aead 0.5.2; aes 0.8.4; arrayvec 0.7.8; asn1-rs 0.6.2; base64 0.22.1; base64 0.23.1; base64ct 1.8.3; bit-set 0.8.0; bit-vec 0.8.0; bitflags 2.13.2; block-buffer 0.10.4; ccm 0.5.0; cfg-if 1.0.5; chacha20 0.10.2; chacha20 0.9.1; chacha20poly1305 0.10.1; chunked_transfer 1.5.0; cipher 0.4.4; core-foundation 0.10.1; core-foundation-sys 0.8.7; core_detect 1.0.0; cpufeatures 0.2.17; cpufeatures 0.3.1; crc32c 0.6.9; crossbeam-channel 0.5.17; crossbeam-deque 0.8.8; crossbeam-epoch 0.9.21; crossbeam-queue 0.3.14; crossbeam-utils 0.8.23; crypto-common 0.1.7; ctr 0.9.2; der 0.8.2; der-parser 9.0.0; digest 0.10.7; either 1.19.0; encoding_rs 0.8.44; equivalent 1.0.2; errno 0.3.14; fastrand 2.5.0; filetime 0.2.29; form_urlencoded 1.2.2; hashbrown 0.15.5; hashbrown 0.17.1; hashlink 0.10.0; hkdf 0.12.4; hmac 0.12.1; httparse 1.10.1; httpdate 1.0.3; idna 1.1.0; idna_adapter 1.2.2; indexmap 2.14.2; inout 0.1.4; lazy_static 1.5.1; linux-raw-sys 0.12.1; lock_api 0.4.14; log 0.4.34; md-5 0.10.6; minimal-lexical 0.2.1; num-bigint 0.4.8; num-integer 0.1.47; num-traits 0.2.19; objc2-core-foundation 0.3.2 (ships no licence file; Apache-2.0 text from Zlib OR Apache-2.0 OR MIT); objc2-io-kit 0.3.2 (ships no licence file; Apache-2.0 text from Zlib OR Apache-2.0 OR MIT); oid-registry 0.7.1; once_cell 1.21.4; opaque-debug 0.3.1; openssl-probe 0.2.1; parking_lot 0.12.5; parking_lot_core 0.9.12; pem-rfc7468 1.0.0; percent-encoding 2.3.2; polling 3.11.0; poly1305 0.8.0; rayon 1.12.0; rayon-core 1.13.0; regex 1.13.1; regex-automata 0.4.18; regex-syntax 0.8.11; roxmltree 0.20.0; rtc 0.21.1; rusticata-macros 4.1.0; rustix 1.1.5; rustix-openpty 0.2.0; rustls 0.23.46; rustls-native-certs 0.8.5; rustls-platform-verifier 0.7.1; sansio 1.0.1; scopeguard 1.2.0; security-framework 3.7.0; security-framework-sys 2.17.0; sha1 0.10.7; sha2 0.10.9; signal-hook 0.3.18; signal-hook 0.4.6; signal-hook-registry 1.4.8; siphasher 1.0.4; smallvec 1.16.3; socket2 0.6.5; spake2 0.4.0; stable_deref_trait 1.2.1; substring 1.4.5; tar 0.4.46; tempfile 3.27.0; tiny_http 0.12.0; tinyvec 1.13.3; tungstenite 0.28.0; unicase 2.10.0; unicode-normalization 0.1.26; unicode-width 0.1.14; unicode-width 0.2.3; universal-hash 0.5.1; ureq 3.4.2; ureq-proto 0.6.4; url 2.5.8; utf8_iter 1.0.4; uuid 1.28.0; x509-parser 0.16.0; yasna 0.6.0; zeroize 1.9.1; Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): highway (highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz, LICENSE); Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): spirv_cross (spirv_cross-1220fb3b5586e8be67bc3feb34cbe749cf42a60d628d2953632c2f8141302748c8da.tar.gz, LICENSE)
+Applies to: Rust standard library 1.94.0 (macOS targets); addr2line 0.25.1 (Rust standard library, macOS targets); cfg-if 1.0.4 (Rust standard library, macOS targets); gimli 0.32.3 (Rust standard library, macOS targets); hashbrown 0.16.1 (Rust standard library, macOS targets); object 0.37.3 (Rust standard library, macOS targets); rustc-demangle 0.1.26 (Rust standard library, macOS targets); Rust standard library 1.99.1 (Linux targets); addr2line 0.27.1 (Rust standard library, Linux targets); cfg-if 1.0.4 (Rust standard library, Linux targets); gimli 0.34.0 (Rust standard library, Linux targets); hashbrown 0.17.1 (Rust standard library, Linux targets); object 0.39.1 (Rust standard library, Linux targets); rustc-demangle 0.1.28 (Rust standard library, Linux targets); aead 0.5.2; aes 0.8.4; arrayvec 0.7.8; asn1-rs 0.6.2; base64 0.22.1; base64 0.23.1; base64ct 1.8.3; bit-set 0.8.0; bit-vec 0.8.0; bitflags 2.13.2; block-buffer 0.10.4; ccm 0.5.0; cfg-if 1.0.5; chacha20 0.10.2; chacha20 0.9.1; chacha20poly1305 0.10.1; chunked_transfer 1.5.0; cipher 0.4.4; core-foundation 0.10.1; core-foundation-sys 0.8.7; core_detect 1.0.0; cpufeatures 0.2.17; cpufeatures 0.3.1; crc32c 0.6.9; crossbeam-channel 0.5.17; crossbeam-deque 0.8.8; crossbeam-epoch 0.9.21; crossbeam-queue 0.3.14; crossbeam-utils 0.8.23; crypto-common 0.1.7; ctr 0.9.2; der 0.8.2; der-parser 9.0.0; digest 0.10.7; either 1.19.0; encoding_rs 0.8.44; equivalent 1.0.2; errno 0.3.14; fastrand 2.5.0; filetime 0.2.29; form_urlencoded 1.2.2; hashbrown 0.15.5; hashbrown 0.17.1; hashlink 0.10.0; hkdf 0.12.4; hmac 0.12.1; httparse 1.10.1; httpdate 1.0.3; idna 1.1.0; idna_adapter 1.2.2; indexmap 2.14.2; inout 0.1.4; lazy_static 1.5.1; linux-raw-sys 0.12.1; lock_api 0.4.14; log 0.4.34; md-5 0.10.6; minimal-lexical 0.2.1; num-bigint 0.4.8; num-integer 0.1.47; num-traits 0.2.19; objc2-core-foundation 0.3.2 (ships no licence file; Apache-2.0 text from Zlib OR Apache-2.0 OR MIT); objc2-io-kit 0.3.2 (ships no licence file; Apache-2.0 text from Zlib OR Apache-2.0 OR MIT); oid-registry 0.7.1; once_cell 1.21.4; opaque-debug 0.3.1; openssl-probe 0.2.1; parking_lot 0.12.5; parking_lot_core 0.9.12; pem-rfc7468 1.0.0; percent-encoding 2.3.2; polling 3.11.0; poly1305 0.8.0; rayon 1.12.0; rayon-core 1.13.0; regex 1.13.1; regex-automata 0.4.18; regex-syntax 0.8.11; roxmltree 0.20.0; rtc 0.21.1; rusticata-macros 4.1.0; rustix 1.1.5; rustix-openpty 0.2.0; rustls 0.23.46; rustls-native-certs 0.8.5; rustls-platform-verifier 0.7.1; sansio 1.0.1; scopeguard 1.2.0; security-framework 3.7.0; security-framework-sys 2.17.0; sha1 0.10.7; sha2 0.10.9; signal-hook 0.3.18; signal-hook 0.4.6; signal-hook-registry 1.4.8; siphasher 1.0.4; smallvec 1.16.3; socket2 0.6.5; spake2 0.4.0; stable_deref_trait 1.2.1; substring 1.4.5; tar 0.4.46; tempfile 3.27.0; tiny_http 0.12.0; tinyvec 1.13.3; tungstenite 0.28.0; unicase 2.10.0; unicode-normalization 0.1.26; unicode-width 0.1.14; unicode-width 0.2.3; universal-hash 0.5.1; ureq 3.4.2; ureq-proto 0.6.4; url 2.5.8; utf8_iter 1.0.4; uuid 1.28.0; x509-parser 0.16.0; yasna 0.6.0; zeroize 1.9.1; Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): highway (highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz, LICENSE); Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): spirv_cross (spirv_cross-1220fb3b5586e8be67bc3feb34cbe749cf42a60d628d2953632c2f8141302748c8da.tar.gz, LICENSE)
 
 ~~~~~~~~text
 Apache License
@@ -13425,7 +13425,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ~~~~~~~~
 
-Applies to: Mac app font jetbrainsmono.ttf; Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): jetbrains_mono (JetBrainsMono-2.304.tar.gz, OFL.txt)
+Applies to: Mac app font jetbrainsmono.ttf; Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): jetbrains_mono (JetBrainsMono-2.304.tar.gz, OFL.txt)
 
 ~~~~~~~~text
 Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
@@ -13621,7 +13621,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc)
 
 ~~~~~~~~text
 MIT License
@@ -13647,7 +13647,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): Dear Bindings v0.17
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): Dear Bindings v0.17
 
 ~~~~~~~~text
 The MIT License (MIT)
@@ -13673,7 +13673,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): PyTorch code in simdutf
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): PyTorch code in simdutf
 
 ~~~~~~~~text
 Copyright (c) 2016-     Facebook, Inc            (Adam Paszke)
@@ -13717,7 +13717,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): X.Org rgb.txt
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): X.Org rgb.txt
 
 ~~~~~~~~text
 Copyright 1985, 1989, 1998  The Open Group
@@ -13766,7 +13766,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): Zig libc++ and libc++abi
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): Zig libc++ and libc++abi
 
 ~~~~~~~~text
 ==============================================================================
@@ -14082,7 +14082,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): Zig standard library and compiler runtime
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): Zig standard library and compiler runtime
 
 ~~~~~~~~text
 The MIT License (Expat)
@@ -14108,7 +14108,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): codicons glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): codicons glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Attribution 4.0 International
@@ -14508,7 +14508,7 @@ public licenses.
 Creative Commons may be contacted at creativecommons.org.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): devicon glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): devicon glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 The MIT License (MIT)
@@ -14533,7 +14533,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): font-awesome glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): font-awesome glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Fonticons, Inc. (https://fontawesome.com)
@@ -14703,7 +14703,7 @@ Awesome, nor vice versa. **Please do not use brand logos for any purpose except
 to represent the company, product, or service to which they refer.**
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): font-awesome-extension glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): font-awesome-extension glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 MIT License
@@ -14729,7 +14729,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): font-logos glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): font-logos glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 This is free and unencumbered software released into the public domain.
@@ -14758,7 +14758,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org>
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): freetype (freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz, LICENSE.TXT)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): freetype (freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz, LICENSE.TXT)
 
 ~~~~~~~~text
 FREETYPE LICENSES
@@ -14809,7 +14809,7 @@ builds) is in the public domain.
 --- end of LICENSE.TXT ---
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): freetype (freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz, docs/FTL.TXT)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): freetype (freetype-1220b81f6ecfb3fd222f76cf9106fecfa6554ab07ec7fdc4124b9bb063ae2adf969d.tar.gz, docs/FTL.TXT)
 
 ~~~~~~~~text
                     The FreeType Project LICENSE
@@ -14983,7 +14983,7 @@ Legal Terms
 --- end of FTL.TXT ---
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): gettext (gettext-0.24.tar.gz, gettext-runtime/intl/COPYING.LIB)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): gettext (gettext-0.24.tar.gz, gettext-runtime/intl/COPYING.LIB)
 
 ~~~~~~~~text
                   GNU LESSER GENERAL PUBLIC LICENSE
@@ -15498,7 +15498,7 @@ necessary.  Here is a sample; alter the names:
 That's all there is to it!
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): glslang (glslang-12201278a1a05c0ce0b6eb6026c65cd3e9247aa041b1c260324bf29cee559dd23ba1.tar.gz, LICENSE.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): glslang (glslang-12201278a1a05c0ce0b6eb6026c65cd3e9247aa041b1c260324bf29cee559dd23ba1.tar.gz, LICENSE.txt)
 
 ~~~~~~~~text
 Here, glslang proper means core GLSL parsing, HLSL parsing, and SPIR-V code
@@ -16519,7 +16519,7 @@ NVIDIA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): hack glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): hack glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 The work in the Hack project is Copyright 2018 Source Foundry Authors and licensed under the MIT License
@@ -16569,7 +16569,7 @@ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
 Except as contained in this notice, the names of Gnome, the Gnome Foundation, and Bitstream Inc., shall not be used in advertising or otherwise to promote the sale, use or other dealings in this Font Software without prior written authorization from the Gnome Foundation or Bitstream Inc., respectively. For further information, contact: fonts at gnome dot org.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): highway (highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz, LICENSE-BSD3)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): highway (highway-66486a10623fa0d72fe91260f96c892e41aceb06.tar.gz, LICENSE-BSD3)
 
 ~~~~~~~~text
 Copyright (c) The Highway Project Authors. All rights reserved.
@@ -16600,7 +16600,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): iec-power-symbols glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): iec-power-symbols glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 The MIT License (MIT)
@@ -16625,7 +16625,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): imgui (N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI.tar.gz, LICENSE.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): imgui (N-V-__8AAEbOfQBnvcFcCX2W5z7tDaN8vaNZGamEQtNOe0UI.tar.gz, LICENSE.txt)
 
 ~~~~~~~~text
 The MIT License (MIT)
@@ -16651,7 +16651,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): libpng (libpng-1220aa013f0c83da3fb64ea6d327f9173fa008d10e28bc9349eac3463457723b1c66.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): libpng (libpng-1220aa013f0c83da3fb64ea6d327f9173fa008d10e28bc9349eac3463457723b1c66.tar.gz, LICENSE)
 
 ~~~~~~~~text
 COPYRIGHT NOTICE, DISCLAIMER, and LICENSE
@@ -16790,7 +16790,7 @@ this source code in a product, acknowledgment is not required but would
 be appreciated.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): libxev (libxev-819ffa180ca20e31c7eded74e2e1aceb1eab557f.tar.gz, LICENSE); Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): zig_objc (zig_objc-3352c12a868f8787ab71bf2ca6eab9fcfb635c52.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): libxev (libxev-819ffa180ca20e31c7eded74e2e1aceb1eab557f.tar.gz, LICENSE); Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): zig_objc (zig_objc-3352c12a868f8787ab71bf2ca6eab9fcfb635c52.tar.gz, LICENSE)
 
 ~~~~~~~~text
 MIT License
@@ -16816,7 +16816,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): materialdesign glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): materialdesign glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Pictogrammers Free License
@@ -16841,7 +16841,7 @@ licenses or are distributed under the Apache 2.0 license.
 The MIT license applies to all non-font and non-icon files.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): nerd_fonts_symbols_only (NerdFontsSymbolsOnly-3.4.0.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): nerd_fonts_symbols_only (NerdFontsSymbolsOnly-3.4.0.tar.gz, LICENSE)
 
 ~~~~~~~~text
 The MIT License (MIT)
@@ -16867,7 +16867,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): octicons glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): octicons glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 MIT License
@@ -16893,7 +16893,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): oniguruma (oniguruma-1220c15e72eadd0d9085a8af134904d9a0f5dfcbed5f606ad60edc60ebeccd9706bb.tar.gz, COPYING)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): oniguruma (oniguruma-1220c15e72eadd0d9085a8af134904d9a0f5dfcbed5f606ad60edc60ebeccd9706bb.tar.gz, COPYING)
 
 ~~~~~~~~text
 Oniguruma LICENSE
@@ -16924,7 +16924,7 @@ OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 SUCH DAMAGE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): pixels (pixels-12207ff340169c7d40c570b4b6a97db614fe47e0d83b5801a932dcd44917424c8806.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): pixels (pixels-12207ff340169c7d40c570b4b6a97db614fe47e0d83b5801a932dcd44917424c8806.tar.gz, LICENSE)
 
 ~~~~~~~~text
 CC0 1.0 Universal
@@ -17045,7 +17045,7 @@ For more information, please see
 <http://creativecommons.org/publicdomain/zero/1.0/>
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): pomicons glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): pomicons glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Copyright (c) 2021, Gabriele Lana gabriele.lana@gmail.com
@@ -17144,7 +17144,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): powerline-extra glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): powerline-extra glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 MIT License
@@ -17170,7 +17170,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): powerline-symbols glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): powerline-symbols glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Copyright 2013 Kim Silkebækken and other contributors
@@ -17196,7 +17196,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): seti-ui glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): seti-ui glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Copyright (c) 2014 Jesse Weed
@@ -17221,7 +17221,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): simdutf 9.0.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): simdutf 9.0.0
 
 ~~~~~~~~text
 Copyright 2021 The simdutf authors
@@ -17244,7 +17244,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): src/stb/stb_image.h; Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): src/stb/stb_image_resize.h
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): src/stb/stb_image.h; Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): src/stb/stb_image_resize.h
 
 ~~~~~~~~text
 Copyright (c) 2017 Sean Barrett
@@ -17265,7 +17265,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, LICENSE.md)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, LICENSE.md)
 
 ~~~~~~~~text
 # uucode license
@@ -17300,7 +17300,7 @@ See [./licenses](./licenses) for licenses of code being used in the repo:
 * [LICENSE_unicode](./licenses/LICENSE_unicode)
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, licenses/LICENSE_Bjoern_Hoehrmann)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, licenses/LICENSE_Bjoern_Hoehrmann)
 
 ~~~~~~~~text
 From https://bjoern.hoehrmann.de/utf-8/decoder/dfa/
@@ -17314,7 +17314,7 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, licenses/LICENSE_unicode)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, licenses/LICENSE_unicode)
 
 ~~~~~~~~text
 https://www.unicode.org/license.txt
@@ -17360,7 +17360,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_go_runewidth.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_go_runewidth.txt)
 
 ~~~~~~~~text
 # copyv: https://github.com/mattn/go-runewidth/blob/7770d045cdc691f0fcb87b0364a83f0de2d1a421/LICENSE begin
@@ -17388,7 +17388,7 @@ SOFTWARE.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_unicode_width.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_unicode_width.txt)
 
 ~~~~~~~~text
 # copyv: https://github.com/unicode-rs/unicode-width/blob/b10a4d5fbefe3f3dddd5e59cae2b889083ca58e7/LICENSE-MIT begin
@@ -17420,7 +17420,7 @@ DEALINGS IN THE SOFTWARE.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_uniseg.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_uniseg.txt)
 
 ~~~~~~~~text
 # copyv: https://github.com/rivo/uniseg/blob/087b3e4194c1feb0856b68d0e7c425c0994829cf/LICENSE.txt begin
@@ -17448,7 +17448,7 @@ SOFTWARE.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_utf8proc.md)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_utf8proc.md)
 
 ~~~~~~~~text
 <!-- copyv: https://github.com/JuliaStrings/utf8proc/blob/e5e799221b45bbb90f5fdc5c69b6b8dfbf017e78/LICENSE.md?plain=1 begin -->
@@ -17548,7 +17548,7 @@ trademarks mentioned herein are the property of their respective owners.
 <!-- copyv: end -->
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_wcwidth.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_wcwidth.txt)
 
 ~~~~~~~~text
 # copyv: https://github.com/jquast/wcwidth/blob/c563bfb8ddffa88684c7c4ee92ab013d590e5a3f/LICENSE begin
@@ -17582,7 +17582,7 @@ disclaims all warranties with regard to this software.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_zg.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_zg.txt)
 
 ~~~~~~~~text
 # copyv: https://codeberg.org/atman/zg/src/commit/d9f596626e8ec05a9f3e47f7bc83aedd5bd2f989/LICENSE begin
@@ -17611,7 +17611,7 @@ SOFTWARE.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_ziglyph.txt)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): uucode (uucode-ea62149739404a73c202b48a33bf6dd2af4bd9b0.tar.gz, resources/wcwidth/LICENSE_ziglyph.txt)
 
 ~~~~~~~~text
 # copyv: https://codeberg.org/dude_the_builder/ziglyph/src/commit/29760d237219cc4d486f5cd654262d7b0d62d511/LICENSE begin
@@ -17639,7 +17639,7 @@ SOFTWARE.
 # copyv: end
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): vaxis (vaxis-6fd944a27fb3d6f596e981076381a3131f2448b4.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): vaxis (vaxis-6fd944a27fb3d6f596e981076381a3131f2448b4.tar.gz, LICENSE)
 
 ~~~~~~~~text
 MIT License
@@ -17665,7 +17665,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): weather-icons glyphs modified by NerdFonts-3.4.0
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): weather-icons glyphs modified by NerdFonts-3.4.0
 
 ~~~~~~~~text
 Copyright (c) <dates>, <Erik Flowers> (<URL|email>),
@@ -17767,7 +17767,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): wuffs (wuffs-7411f488fe2e2c205c3d3b3d28638b7356522930.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): wuffs (wuffs-7411f488fe2e2c205c3d3b3d28638b7356522930.tar.gz, LICENSE)
 
 ~~~~~~~~text
 This software is distributed under the terms of both the MIT license and the
@@ -17983,7 +17983,7 @@ Apache 2 license
    END OF TERMS AND CONDITIONS
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): z2d (z2d-40af3e84a4e15a9f31d126b3f281f23ce6a3dae5.tar.gz, COPYING)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): z2d (z2d-40af3e84a4e15a9f31d126b3f281f23ce6a3dae5.tar.gz, COPYING)
 
 ~~~~~~~~text
 Mozilla Public License Version 2.0
@@ -18361,7 +18361,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): z2d (z2d-40af3e84a4e15a9f31d126b3f281f23ce6a3dae5.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): z2d (z2d-40af3e84a4e15a9f31d126b3f281f23ce6a3dae5.tar.gz, LICENSE)
 
 ~~~~~~~~text
 Copyright © 2024-2026 Chris Marchesi
@@ -18826,7 +18826,7 @@ PERFORMANCE OF THIS SOFTWARE.
 ---
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): zf (zf-87153bb86b75d21fbac897b738f316d449f5d0c9.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): zf (zf-87153bb86b75d21fbac897b738f316d449f5d0c9.tar.gz, LICENSE)
 
 ~~~~~~~~text
 MIT License
@@ -18852,7 +18852,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ~~~~~~~~
 
-Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build cdabb8a3428bc416): zlib (zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz, LICENSE)
+Applies to: Ghostty v1.4.0 (83fb95624b04, Mac app build ee4da207da9415bc): zlib (zlib-1220fed0c74e1019b3ee29edae2051788b080cd96e90d56836eea857b0b966742efb.tar.gz, LICENSE)
 
 ~~~~~~~~text
 Copyright notice:
