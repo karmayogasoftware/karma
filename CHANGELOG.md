@@ -1,5 +1,197 @@
 # Changelog
 
+## 0.7.2
+
+- Karma now treats a tool that is signed out as unavailable. Setup, new sessions and agent roles use
+  only tools that are installed and signed in, and `karma tools` says for each tool whether it is
+  usable. (karm-sjfy)
+- A new session uses one tool for its manager and every agent, by default the first signed in tool
+  in the order Claude Code, Codex, Antigravity, Cursor. Starting a session no longer fails because
+  another tool is signed out. (karm-sjfy, karm-uetv)
+- The New session sheet in the Mac app has new Tool, Model, Effort and Folder menus. The Folder menu
+  offers the session name, common folders, Enter path… and Browse…. (karm-sjfy, karm-n2af)
+- If the main session's tool is signed out, the Mac app offers to create a new main session with a
+  signed in tool, to go back and sign in, or to keep the current main session. The old main session
+  stays saved as main-old. (karm-uetv)
+- The Mac app opens at once and checks the main session in the background. (karm-uetv)
+- A session or agent whose tool is signed out shows Not signed in in the Mac app, with a Sign in
+  line under its terminal. (karm-s976)
+- Updating no longer marks a signed out tool as turned off by you. After you sign in again Karma
+  uses the tool without enabling it again. (karm-ansg)
+- Actions you take in the Mac app count as your approval. Karma no longer refuses them or asks you
+  to run a command in a terminal. (karm-mp6r)
+- Errors in the Mac app show a plain sentence, with the technical text under Details. (karm-mp6r)
+- Settings in the Mac app stays usable while a tool signs in. (karm-2rva)
+- The low memory notice now appears at 5 percent free memory or critical macOS memory pressure, and
+  at most once an hour. Notices no longer go to a manager whose tool is signed out or has failed,
+  and waiting machine and update notices expire after ten minutes. Disk space below 1 GB is shown
+  in MB with the affected folder. (karm-9v88)
+- `karma agent deactivate @all --interrupt` parks every worker of a session at once. (karm-i57e)
+- `karma transfer` lets a manager move a session it owns to any local session or, with
+  `--to @person`, to you. No transfer asks for confirmation, and `--yes` is no longer needed.
+  (karm-pdf9)
+- The Mac app sends its crash reports and the errors it shows to Karma Yoga Software on the next
+  launch. (karm-hiea)
+- On a Cursor Plus plan, Karma offers only the models and efforts the plan accepts. (karm-g26i)
+
+### Known issues:
+
+- When another call app takes over the microphone, a short gap between recordings can cut off
+  speech from other participants. (karm-gxx2)
+- If system audio stops for the rest of a call while the microphone keeps working, Karma records
+  only the microphone from then on. The bar shows a yellow dot and `karma audio status` shows
+  `LOSS`. Karma sends no alert for the loss of system audio. (karm-1jf3)
+- Setting or reading an Antigravity goal with `karma agent goal` can report unknown, including while
+  a goal waits on a tool approval or after it completes, even when the goal reaches the agent. The
+  goal can still run, so check the agent's pane before retrying. (karm-vcgh)
+- `karma agent interrupt` can report interrupted while an Antigravity agent's turn keeps running.
+  Check `karma agent see NAME` before relying on it. (karm-pv45)
+- `karma start`, or resuming a paused session, can print "Waiting for an unknown screen" while a
+  tool is still drawing a long resumed conversation or shows a blank screen at startup. The session
+  starts normally and needs no answer. (karm-c9r2)
+- Opening an archived session in the local terminal can wait until its manager is ready before
+  showing the pane. In 0.5.2 the terminal could show the manager while it was starting. (karm-evv0)
+- If karma's terminal layer stops suddenly, a session can stay failed because its old agent was
+  still exiting. `karma open NAME` or `karma start NAME` brings it back. (karm-eloe)
+- Busy Codex agents, and Cursor agents shortening their conversation, can take a tell that Karma
+  cannot confirm at the time. An earlier identical tell can also make delivery ambiguous. Check
+  `karma crew history --full` and use `karma agent see NAME` if you can inspect the pane.
+  Otherwise, wait for a reply or ask the recipient to check before resending.
+  (karm-33t7, karm-0ruw, karm-0sye)
+- A tell sent during Codex startup, a Cursor draft submitted with a later tell, or a tell
+  added to a busy Claude Code draft can stay unconfirmed after the agent takes it. A tell
+  sent before the transcript exists can miss early confirmation. Look for the tell in the
+  conversation before resending. (karm-z9zn, karm-1f9e, karm-21vw)
+- A tell can submit a draft you left in a Claude Code composer together with the tell.
+  (karm-ohmk)
+- A tell to a busy Cursor agent can stay unconfirmed even though Cursor took it once. Look for it
+  in the conversation before resending. (karm-v72b)
+- `karma human` can miss terminal activity when a Karma tell to the same agent was sent from
+  60 seconds before the turn through 2 seconds after it, or when an earlier queued tell may
+  belong to that turn. (karm-c51r)
+- Claude Code and Pi can accept a tell into their queue while `karma crew history`
+  already shows it as delivered. Check the receiving pane or wait for a reply if you
+  need to know when it ran. (karm-s1f6)
+- A tell that Antigravity holds in its own queue waits for the running turn to finish instead of
+  sending immediately, and an unsent draft after an interrupt can remain in the input box.
+  Check the pane if you need to resend. (karm-h22g)
+- A clipped composer can hide a held tell that is lost when the agent stops. A restart or update
+  can also discard a held notice or submit a matching draft when an older tell has the same text.
+  Check the pane before stopping or resending. (karm-ilnn, karm-01qs, karm-n1bx)
+- An open manager menu can block delivery. Try an undelivered tell again after someone answers the
+  prompt. A slow tell or a slow history lookup can delay other sends. (karm-mwhm, karm-3z4p, karm-qudo)
+- Waiting for queued tell records during a stop can still delay other operations. If a tell
+  times out, check its history before trying again. (karm-b1ss, karm-3syb)
+- Waking a parked worker can delay renames, starts or tells in other sessions until the worker is
+  ready for input. Wait for the worker to finish starting before trying again. (karm-qzjt)
+- A tool confirmation during a running turn can still be missing from prompt notices. Check the
+  pane if a turn appears to stall. A prompt that briefly disappears can lose its attention
+  indicator. If another prompt replaces an answered one and the original prompt immediately
+  repeats, the repeat can fail to close cleanly. (karm-uerz, karm-grje, karm-318b)
+- A long Codex command can be cut off in an approval notice or in `karma agent see`. Inspect
+  the pane before approving. (karm-b4mb)
+- A Codex goal pause made during a stop can be missed. Check the goal after restarting the
+  agent. (karm-b736)
+- After an update, Codex can stay idle with its goal paused even when the notice says it was
+  told to continue. Set the goal again to resume the work. (karm-6qil)
+- If no model is set in Karma or in your personal Codex settings, Karma's Sol choice can override
+  a trusted project's Codex model. Select the project's model explicitly in Karma. (karm-na0w)
+- Pi can end a turn while shortening its conversation and leave the task unfinished. Sending
+  `/model` as a tell can also open the picker without confirming delivery. Check the pane before
+  resending. (karm-msry, karm-ex9a)
+- Setting a Cursor goal can report failure even when the goal is active. Check the goal before trying
+  again. (karm-44ro)
+- Cursor's instruction check covers the first turn. A missing read of Karma's instructions after
+  a summary can go undetected. Ask the agent to reread the instructions if needed. (karm-cw5x)
+- If Cursor cannot prepare a queued tell for the running turn, pressing Enter to steer can start
+  the message in a new turn and end the old one. Check the pane before resending. (karm-t59t)
+- A Cursor agent can accept a tell after restart while its receipt stays unconfirmed.
+  Check the conversation before resending. (karm-w7by)
+- Cursor can report a failed turn without its cause, or miss some provider errors shown only in
+  the pane. Check the pane for the original error. (karm-4o1e, karm-mlj7)
+- Cursor can start with a model or effort its plan refuses. Choose a model or effort available
+  on your plan. (karm-z2fy)
+- Cursor's model picker can flicker in an agent pane. (karm-py88)
+- When the Mac is under heavy load, Karma's command check for a Cursor agent can time out and
+  Cursor blocks the command. Run it again when the load drops. (karm-00wz)
+- A live agent can briefly report as idle or busy on an uncertain reading. Check the pane if
+  you need to act before status updates. (karm-hokf)
+- An Antigravity tell still queued at restart or update can remain unconfirmed and run after the
+  agent returns. If the receiving agent was renamed while it waited, history may keep it queued
+  and the sender may miss the notice. Check the conversation before resending.
+  (karm-vvs2, karm-ppoz)
+- Karma reports an Antigravity goal as queued only if it sees the goal in the queue during
+  the send. If Karma cannot verify the goal within 25 seconds, it reports it as unconfirmed.
+  The goal can still run later. Check the agent's screen before trying again.
+  (karm-xwp2)
+- On a Mac with a managed Antigravity sign-in, Usage can show `Plan unavailable` instead of a
+  plan label or omit the account email. Check the account in Antigravity. (karm-17z2, karm-p8yu)
+- After switching Cursor accounts, `karma usage` can show the previous account's plan, email
+  and billed spend while that account's cached reading is still fresh. Run
+  `karma usage --refresh` to request a new account reading. (karm-2ut9)
+- On a large Karma home, `karma usage --json` can still take about 35 seconds even on repeated
+  runs. (karm-7t1g)
+- The Codex credit reset notice can disappear five minutes after the last reading. Run
+  `karma usage --refresh` to request a fresh reading. (karm-mk9m)
+- Several agents on one account can each generate the same quota notice. (karm-ri3p)
+- Cursor setup can take about a minute for its tool check. (karm-f5to)
+- Pressing Ctrl+C at the roster, name or project code prompt in `karma new` leaves the
+  Karma server running when launchd or systemd runs it. The next session uses that server.
+  `karma stop` stops the server after the last session if nothing else needs it.
+  (karm-t1vc, karm-89un)
+- Blocking `karma plugins uninstall` for agents applies inside hooked tools only. An unhooked
+  or direct manager call with `--human-approved` is not yet refused. (karm-4n6g)
+- An update can take several minutes when it restarts many sessions. Follow its progress before
+  retrying. (karm-yid3, karm-sbax)
+- An app update can take a few minutes on a busy Mac. Wait for it to finish before trying again.
+  (karm-bwu0)
+- Updating Pi with `karma tools update` can report "unrecognized tool version" even though the
+  installed Pi still works. Run `karma tools` to check the installed version. (karm-4ic3)
+- If Claude Code asks for approval or refuses when you pipe a command such as `karma ls` to
+  `head` or `tail`, run the Karma command on its own. (karm-3y54)
+- On macOS with Xcode selected, Git commands from Claude Code can start many short Xcode
+  processes and raise system load. (karm-knxs)
+- If the update popup or mouse selection fails to respond over SSH, use `karma update` in
+  the terminal or switch panes with the keyboard. (karm-d9su)
+- Heavy builds or tests during a call can still interrupt capture of system audio. Run them
+  after the call when possible. (karm-k9va)
+- Repair can report that a loaded recorder is unresponsive and leave it running. After any
+  active call ends, run `karma audio off` followed by `karma audio on` at the Mac. (karm-lqvz)
+- An existing audio config from the old template can keep transcripts unlabelled after a routine
+  update. Run `karma audio repair` to pick up the new default. (karm-5bf1)
+- After an update, `karma doctor` can say the recorder update is pending. When no call is
+  recording, run `karma audio on` or `karma audio restart` at the Mac as `karma doctor`
+  advises. (karm-btef)
+- A recording can show `LOSS` when many short gaps add up, even if the call sounds clear.
+  (karm-z72o)
+- Under heavy load, `karma machine --cleanup` can show 0 MB if it runs out of time before
+  sizing the caches. Try again when the machine is less busy or allow more time with
+  `karma machine --cleanup --budget 30`. (karm-hbnj)
+- Low disk notices can reach several managers at once. Have one person handle the warning.
+  (karm-ubm7)
+- After `karma agent model --force` changes the model or effort of a busy Antigravity agent, the
+  command can exit with "its model-change notice was not sent: ... settlement is unknown". The
+  change itself is made and the agent is ready on the same conversation; tell it to continue.
+  (karm-v480)
+- In a session with a live Antigravity agent, a change that shows only on an agent's screen
+  appears in `karma agents` and the desktop app within about 3 seconds, as in 0.5.3, for every
+  agent in that session. Hooks, such as an agent finishing or asking for approval, still show at
+  once. (karm-hm3x)
+- For up to about 2 seconds after an agent's pane closes, before Karma notices, a late hook from
+  that agent can still briefly change its shown state. It cannot affect any other agent, send
+  input or control anything. (karm-hm3x)
+- Starting the first session with Cursor alone can take about a minute. (karm-1uev)
+- Setting or reading a Codex goal with `karma agent goal` can report unknown on Codex 0.178.0 or
+  later, which sends the goal as a normal prompt: the agent gets the text, but Karma cannot confirm
+  or read the goal. Check the agent's screen, or use Codex 0.177.4 or earlier.
+  (karm-jrk9, karm-69k4)
+- The Mac app can quit unexpectedly after the first question in a new session. Open Karma again:
+  the session keeps running, and the app sends us the crash report on that launch. (karm-p36l)
+- Archiving a stopped session in the Mac app also archives its sub sessions without naming them in
+  the confirmation. (karm-9c8w)
+- While a browser sign in started in Settings is still running, Sign in on a session line for the
+  same tool shows an error. Finish the sign in that is already open. (karm-iyda)
+
 ## 0.7.1
 
 - Goal and tell confirmation waits no longer hold up unrelated session work: renaming a session,
