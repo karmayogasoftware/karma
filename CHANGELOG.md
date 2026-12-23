@@ -1,5 +1,275 @@
 # Changelog
 
+## 0.7.8
+
+- In setup, "Continue to sessions" no longer shows while Continue can be pressed. It appears only
+  when a main session already exists and Continue is disabled (for example because no agent is
+  signed in) or has just failed, opens that main session even when every agent is signed out, and
+  starts Karma if it is not running (showing "Starting Karma…" instead of "Session list
+  unavailable" while the list loads). When no main session exists, Continue creates one, even on a
+  Mac where setup finished before. Setup also removes the "Karma found your main session from a
+  previous installation" screen and the offer to create a new main session with another agent. When
+  the main session's agent is signed out or turned off, setup now names it and offers a button to
+  turn it back on when it is turned off. (karm-6yhr)
+- Opening Karma with a saved main session now opens that session directly without showing the
+  setup card first, including in a new copy of the app or after a reinstall, as long as no Karma
+  update or repair is waiting and Karma does not need to be started from setup. Karma checks the
+  main session's agent in the background and opens setup only when Karma knows that agent cannot
+  be used (such as being signed out or turned off), so a slow check right after logging in to your
+  Mac no longer drops a set up user into setup. Inside setup, an agent whose check has not
+  finished yet now shows "Checking…" and Karma checks again by itself, bringing the sign in button
+  back if there is still no answer after three more tries. (karm-z5y3)
+- In setup, the "Primary agent" row now appears as soon as two or more agents are signed in and
+  shows the name of the chosen agent. The first agent you sign in to stays your primary agent when
+  you sign in to others. Picking a different agent saves the choice right away (or when you press
+  Continue during first setup), and if saving right away fails, the row reverts to the saved agent
+  and says so. (karm-v56s)
+- When Karma has saved session folders and every one of them is missing its `session.json` file or
+  has a damaged one, Continue in setup (and `karma init` when you run it yourself) now creates a
+  new main session instead of stopping with an error. Karma leaves those folders untouched, notes
+  their paths in `logs/karma.log`, and keeps its usual behavior if any saved session can be read
+  or fails to open for another reason such as missing permissions. (karm-9zfp)
+- Pausing while dictating on Macs that use the older macOS speech recognition no longer loses the
+  words spoken before the pause. (karm-gzxs)
+- Dictating in the Mac app now sends your message and presses Enter only when you stop dictation
+  yourself (with the button, your shortcut, or Return), waiting up to 10 seconds if the last words
+  finish late. For agents on this Mac, Karma sends your exact words without adding your name or a
+  reply line. If dictation ends any other way, such as switching agents, sessions, or apps,
+  closing the window, typing, pasting, silence, or an error, listening stops and Karma puts your
+  words in that agent's input box without pressing Enter. Open prompts and questions are never
+  interrupted, and words starting with `/` or `!` stay in the input box without Enter. (karm-ajrf)
+- Starting a second dictation right after the first now begins listening as soon as the microphone
+  is free, even while earlier words are still being sent, and keeps messages in the order you
+  spoke them. Two dictations in the same input box get a space between them, and unsent dictated
+  words still waiting when you quit Karma (for example on an open prompt or a stopped agent) are
+  saved and put into that agent's input box on the next launch. (karm-ajrf, karm-gx9h)
+- The dictation button is now hidden on paused, stopped, or archived sessions until you resume
+  them, and when an agent has no terminal that can start. Switching sessions with the keyboard no
+  longer leaves the dictation button lit. (karm-ou8s, karm-9w2j)
+- When typing or pasting ends a dictation, pressing Escape in the next half second now discards
+  the dictated words instead of leaving them in the input line. (karm-1fvm)
+- You can now record and use a dictation shortcut that another app already uses. Karma takes the
+  shortcut only while it is in front with a live terminal ready (or focused for typing shortcuts
+  like Shift Space), and gives it back the moment you switch away, hide, or quit Karma. If macOS
+  itself uses that shortcut, Settings notes where to turn it off. (karm-gyz7)
+- Karma's call recording no longer mistakes dictating in the Karma app for a call. (karm-ydp8)
+- Right after creating a Codex agent that starts slowly, Karma now frees the pane while it keeps
+  watching for the first task to be recorded, so stopping the agent is no longer refused and a
+  second message to it no longer waits. (karm-ytep)
+- After a Codex usage limit resets, Karma now still tells a Codex agent to continue even if the
+  limit message has scrolled off the screen. (karm-ls3s)
+- When a restart or update stops an agent whose turn is waiting at an approval or other blocking
+  prompt, Karma now counts that turn as interrupted when the conversation shows it is open,
+  without answering the prompt, and tells the agent to continue once it comes back. A menu with no
+  open turn still counts as idle. (karm-9ksk)
+- On a very long message history, Karma's message index refresh now reads only what changed
+  instead of rescanning every message, and waits up to a minute for an overlapping message save to
+  finish instead of discarding a completed scan. With 150,000 messages, a refresh with nothing new
+  takes about 1 second instead of 24, and with a few new messages about 5 seconds instead of 18, so
+  far fewer messages are reported as unconfirmed when they arrived. (karm-5asm)
+- Karma's log (`logs/karma.log`) now records why an unconfirmed message could not be confirmed and
+  why the message history index had to be rebuilt. (karm-dk1v, karm-5asm)
+- `karma code-review status` now puts waiting PRs first (author replies, pushes, and review
+  requests ahead of missing human decisions or approvals, oldest first), and `status --mine` puts
+  your PRs with open threads needing a reply first. A GitHub approval now stays `approved` across
+  later pushes until a new round is reported on a newer head or GitHub dismisses it, local
+  approvals not yet on GitHub show as `awaiting_approval`, author comments and replies in threads
+  where you commented count as replies to us, and `sync` now refreshes only PRs that changed or
+  still need a check while skipping a single failed PR with a warning. (karm-g2k4, karm-uwxz,
+  karm-xl6g, karm-uj1t, karm-2maw, karm-nuqb, karm-f33p, karm-3rcc)
+- `karma code-review` is easier to read and correct: `status --mine` summarizes CI as green,
+  pending, or red with the failing count (`show` names the failing checks), `CHANGES` shows the
+  posting date its counts start from, findings show as posted only after `posted` runs (with
+  omitted ones marked `left out`), multiple reviewers in one round can reuse a finding ID, `amend`
+  adds `--validation`, `outcome` adds `withdrawn`, `mark` accepts `--reason`, `human` and `posted`
+  confirm in one line, and failed `gh` calls show redacted error output when GitHub returns no JSON
+  error. (karm-tyny, karm-vv04, karm-epp9, karm-7tee, karm-r8u5, karm-4v0o, karm-f33p)
+- `karma code-review` adds the `code-review.authors` setting so `sync` also queues open, ready PRs
+  from listed GitHub logins even without a review request, and `status` adds a `REQUEST` column
+  showing whether a review came from a personal request, a team request, that list, or neither.
+  (karm-rr59)
+- Help changed: karma code-review amend, karma code-review mark, karma code-review outcome, karma code-review status, karma code-review sync.
+
+### Known issues:
+
+- When another call app takes over the microphone, a short gap between recordings can cut off
+  speech from other participants. (karm-gxx2)
+- If system audio stops for the rest of a call while the microphone keeps working, Karma records
+  only the microphone from then on. The bar shows a yellow dot and `karma audio status` shows
+  `LOSS`. Karma sends no alert for the loss of system audio. (karm-1jf3)
+- Setting or reading an Antigravity goal with `karma agent goal` can report unknown, including while
+  a goal waits on a tool approval or after it completes, even when the goal reaches the agent. The
+  goal can still run, so check the agent's pane before retrying. (karm-vcgh)
+- `karma agent interrupt` can report interrupted while an Antigravity agent's turn keeps running.
+  Check `karma agent see NAME` before relying on it. (karm-pv45)
+- `karma start`, or resuming a paused session, can still print "Waiting for an unknown screen" if a
+  tool takes more than 5 seconds to finish drawing a long resumed conversation or stays blank at
+  startup. The session starts normally and needs no answer. (karm-c9r2)
+- Opening an archived session in the local terminal can wait until its manager is ready before
+  showing the pane. In 0.5.2 the terminal could show the manager while it was starting. (karm-evv0)
+- If karma's terminal layer stops suddenly, a session can stay failed because its old agent was
+  still exiting. `karma open NAME` or `karma start NAME` brings it back. (karm-eloe)
+- Busy Codex agents, and Cursor agents shortening their conversation, can take a tell that Karma
+  cannot confirm at the time. An earlier identical tell can also make delivery ambiguous. Check
+  `karma crew history --full` and use `karma agent see NAME` if you can inspect the pane.
+  Otherwise, wait for a reply or ask the recipient to check before resending.
+  (karm-33t7, karm-0ruw, karm-0sye)
+- A tell sent during Codex startup, a Cursor draft submitted with a later tell, or a tell
+  added to a busy Claude Code draft can stay unconfirmed after the agent takes it. A tell
+  sent before the transcript exists can miss early confirmation. Look for the tell in the
+  conversation before resending. (karm-z9zn, karm-1f9e, karm-21vw)
+- A tell can submit a draft you left in a Claude Code composer together with the tell.
+  (karm-ohmk)
+- A tell to a busy Cursor agent can stay unconfirmed even though Cursor took it once. Look for it
+  in the conversation before resending. (karm-v72b)
+- A tell that reached an agent can still be reported as unconfirmed ("shows no sign it took the
+  message"). Look in the conversation before sending it again. (karm-dk1v)
+- `karma human` can miss terminal activity when a Karma tell to the same agent was sent from
+  60 seconds before the turn through 2 seconds after it, or when an earlier queued tell may
+  belong to that turn. (karm-c51r)
+- Claude Code and Pi can accept a tell into their queue while `karma crew history`
+  already shows it as delivered. Check the receiving pane or wait for a reply if you
+  need to know when it ran. (karm-s1f6)
+- A tell that Antigravity holds in its own queue waits for the running turn to finish instead of
+  sending immediately, and an unsent draft after an interrupt can remain in the input box.
+  Check the pane if you need to resend. (karm-h22g)
+- A clipped composer can hide a held tell that is lost when the agent stops. A restart or update
+  can also discard a held notice or submit a matching draft when an older tell has the same text.
+  Check the pane before stopping or resending. (karm-ilnn, karm-01qs, karm-n1bx)
+- An open manager menu can block delivery. Try an undelivered tell again after someone answers the
+  prompt. A slow tell or a slow history lookup can delay other sends. (karm-mwhm, karm-3z4p, karm-qudo)
+- Waiting for queued tell records during a stop can still delay other operations. If a tell
+  times out, check its history before trying again. (karm-b1ss, karm-3syb)
+- Waking a parked worker can delay renames, starts or tells in other sessions until the worker is
+  ready for input. Wait for the worker to finish starting before trying again. (karm-qzjt)
+- A tool confirmation during a running turn can still be missing from prompt notices. Check the
+  pane if a turn appears to stall. A prompt that briefly disappears can lose its attention
+  indicator. If another prompt replaces an answered one and the original prompt immediately
+  repeats, the repeat can fail to close cleanly. (karm-uerz, karm-grje, karm-318b)
+- A long Codex command can be cut off in an approval notice or in `karma agent see`. Inspect
+  the pane before approving. (karm-b4mb)
+- A Codex goal pause made during a stop can be missed. Check the goal after restarting the
+  agent. (karm-b736)
+- After an update, Codex can stay idle with its goal paused even when the notice says it was
+  told to continue. Set the goal again to resume the work. (karm-6qil)
+- If no model is set in Karma or in your personal Codex settings, Karma's Sol choice can override
+  a trusted project's Codex model. Select the project's model explicitly in Karma. (karm-na0w)
+- Pi can end a turn while shortening its conversation and leave the task unfinished. Sending
+  `/model` as a tell can also open the picker without confirming delivery. Check the pane before
+  resending. (karm-msry, karm-ex9a)
+- Setting a Cursor goal can report failure even when the goal is active. Check the goal before trying
+  again. (karm-44ro)
+- Cursor's instruction check covers the first turn. A missing read of Karma's instructions after
+  a summary can go undetected. Ask the agent to reread the instructions if needed. (karm-cw5x)
+- If Cursor cannot prepare a queued tell for the running turn, pressing Enter to steer can start
+  the message in a new turn and end the old one. Check the pane before resending. (karm-t59t)
+- A Cursor agent can accept a tell after restart while its receipt stays unconfirmed.
+  Check the conversation before resending. (karm-w7by)
+- Cursor can report a failed turn without its cause, or miss some provider errors shown only in
+  the pane. Check the pane for the original error. (karm-4o1e, karm-mlj7)
+- Cursor can start with a model or effort its plan refuses. Choose a model or effort available
+  on your plan. (karm-z2fy)
+- Cursor's model picker can flicker in an agent pane. (karm-py88)
+- When the Mac is under heavy load, Karma's command check for a Cursor agent can time out and
+  Cursor blocks the command. Run it again when the load drops. (karm-00wz)
+- A live agent can briefly report as idle or busy on an uncertain reading. Check the pane if
+  you need to act before status updates. (karm-hokf)
+- An Antigravity tell still queued at restart or update can remain unconfirmed and run after the
+  agent returns. If the receiving agent was renamed while it waited, history may keep it queued
+  and the sender may miss the notice. Check the conversation before resending.
+  (karm-vvs2, karm-ppoz)
+- Karma reports an Antigravity goal as queued only if it sees the goal in the queue during
+  the send. If Karma cannot verify the goal within 25 seconds, it reports it as unconfirmed.
+  The goal can still run later. Check the agent's screen before trying again.
+  (karm-xwp2)
+- On a Mac with a managed Antigravity sign-in, Usage can show `Plan unavailable` instead of a
+  plan label or omit the account email. Check the account in Antigravity. (karm-17z2, karm-p8yu)
+- After switching Cursor accounts, `karma usage` can show the previous account's plan, email
+  and billed spend while that account's cached reading is still fresh. Run
+  `karma usage --refresh` to request a new account reading. (karm-2ut9)
+- On a large Karma home, `karma usage --json` can still take about 35 seconds even on repeated
+  runs. (karm-7t1g)
+- The Codex credit reset notice can disappear five minutes after the last reading. Run
+  `karma usage --refresh` to request a fresh reading. (karm-mk9m)
+- Several agents on one account can each generate the same quota notice. (karm-ri3p)
+- Cursor setup can take about a minute for its tool check. (karm-f5to)
+- Pressing Ctrl+C at the roster, name or project code prompt in `karma new` leaves the
+  Karma server running when launchd or systemd runs it. The next session uses that server.
+  `karma stop` stops the server after the last session if nothing else needs it.
+  (karm-t1vc, karm-89un)
+- Blocking `karma plugins uninstall` for agents applies inside hooked tools only. An unhooked
+  or direct manager call with `--human-approved` is not yet refused. (karm-4n6g)
+- An update can take several minutes when it restarts many sessions. Follow its progress before
+  retrying. (karm-yid3, karm-sbax)
+- An app update can take a few minutes on a busy Mac. Wait for it to finish before trying again.
+  (karm-bwu0)
+- Updating Pi with `karma tools update` can report "unrecognized tool version" even though the
+  installed Pi still works. Run `karma tools` to check the installed version. (karm-4ic3)
+- If Claude Code asks for approval or refuses when you pipe a command such as `karma ls` to
+  `head` or `tail`, run the Karma command on its own. (karm-3y54)
+- On macOS with Xcode selected, Git commands from Claude Code can start many short Xcode
+  processes and raise system load. (karm-knxs)
+- If the update popup or mouse selection fails to respond over SSH, use `karma update` in
+  the terminal or switch panes with the keyboard. (karm-d9su)
+- Heavy builds or tests during a call can still interrupt capture of system audio. Run them
+  after the call when possible. (karm-k9va)
+- Repair can report that a loaded recorder is unresponsive and leave it running. After any
+  active call ends, run `karma audio off` followed by `karma audio on` at the Mac. (karm-lqvz)
+- An existing audio config from the old template can keep transcripts unlabelled after a routine
+  update. Run `karma audio repair` to pick up the new default. (karm-5bf1)
+- After an update, `karma doctor` can say the recorder update is pending. When no call is
+  recording, run `karma audio on` or `karma audio restart` at the Mac as `karma doctor`
+  advises. (karm-btef)
+- A recording can show `LOSS` when many short gaps add up, even if the call sounds clear.
+  (karm-z72o)
+- Under heavy load, `karma machine --cleanup` can show 0 MB if it runs out of time before
+  sizing the caches. Try again when the machine is less busy or allow more time with
+  `karma machine --cleanup --budget 30`. (karm-hbnj)
+- Low disk notices can reach several managers at once. Have one person handle the warning.
+  (karm-ubm7)
+- After `karma agent model --force` changes the model or effort of a busy Antigravity agent, the
+  command can exit with "its model-change notice was not sent: ... settlement is unknown". The
+  change itself is made and the agent is ready on the same conversation; tell it to continue.
+  (karm-v480)
+- In a session with a live Antigravity agent, a change that shows only on an agent's screen
+  appears in `karma agents` and the desktop app within about 3 seconds, as in 0.5.3, for every
+  agent in that session. Hooks, such as an agent finishing or asking for approval, still show at
+  once. (karm-hm3x)
+- For up to about 2 seconds after an agent's pane closes, before Karma notices, a late hook from
+  that agent can still briefly change its shown state. It cannot affect any other agent, send
+  input or control anything. (karm-hm3x)
+- Starting the first session with Cursor alone can take about a minute. (karm-1uev)
+- On Codex 0.178.0 and newer, setting a goal for a new agent can send the goal as a normal message,
+  so the agent gets the text but Karma cannot confirm or read the goal. Resumed conversations keep
+  their previous goal settings. To set goals for new agents, use Codex 0.177.4 or earlier. If Codex
+  takes more than about 25 seconds to accept the first message of a new agent, Karma still reports
+  that message as unconfirmed even if it arrives later. Check the agent's screen before sending it
+  again. (karm-jrk9, karm-69k4, karm-nzab, karm-9chw)
+- The Mac app can quit unexpectedly after the first question in a new session. Open Karma again:
+  the session keeps running, and when Share anonymous usage is on the app sends us the crash report
+  on that launch. (karm-p36l)
+- In a linked session, the dictation button for another agent can look dim until its terminal's
+  first screen arrives. (karm-rewl)
+- Antigravity is no longer offered by its maker for Alpine Linux, so Karma cannot install it there
+  and reports that the platform is unsupported. (karm-vrv2)
+- A web page in the session preview cannot show an alert or a yes or no question, and a yes or no
+  question is treated as no. The fix comes in 0.8.0. (karm-xcae)
+- If Codex is set to keep its login in the keychain (`cli_auth_credentials_store` set to `keyring`
+  or `auto`), an agent can stay marked signed out after you sign in to Codex in a normal terminal.
+  Choose Sign in in the app, or send a message from that agent's pane, to clear it. (karm-jlvf)
+- A Pi agent started with the default model does not show the expired AWS warning or the Sign in
+  with AWS button, even when Pi's own default uses Amazon Bedrock. Choose an Amazon Bedrock model
+  explicitly for that agent in Karma, or sign in to AWS in a terminal. (karm-173x)
+- In a very short terminal window, Claude Code's plan question can show only the first choice,
+  which turns permission checks off, with the other choices hidden out of view. Make the window
+  taller before answering so you can see every choice. (karm-4roi)
+- One open Claude Code plan question in a short terminal window can send its manager a new notice
+  each time the selected choice moves. (karm-kam6)
+- A long message that wakes a parked Cursor agent, or reaches a Cursor agent right after it is
+  resumed, can make Cursor send an older long message instead of the new one. Check the agent's
+  pane, or ask the agent to look again if the answer does not fit. To avoid it, send a short
+  message first, and the long one after the agent has answered. (karm-b1yg)
+
 ## 0.7.7
 
 - For Claude Code, Codex, and Pi (started with an Amazon Bedrock model) using direct AWS SSO, Karma
