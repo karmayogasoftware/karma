@@ -1,5 +1,169 @@
 # Changelog
 
+## 0.8.0
+
+### Who can read your accounts:
+
+- By default, every session can read your linked mailboxes and WhatsApp accounts. This includes emails and messages with sign-in codes.
+- Every session can also read calendars you add in the Email tab unless you block access.
+- In Settings, open Email or WhatsApp and turn off “Every session can read this account” to limit access to sessions you choose.
+- Sessions need your permission to save drafts, send email or change calendar events. They can only change events on iCloud calendars you can edit.
+- Sessions need permission to send WhatsApp messages. A manager can reply without that permission in a group its session follows, but only if every member’s account is linked on this Mac.
+
+### In the Mac app:
+
+- Overview has three tabs. Open Sessions to manage your sessions, Usage to check your limits and Models to see the choices for a new session.
+- In Settings, Agents is now called Tools. Where the tool supports it, you can choose separate default models and effort levels for managers and other agents.
+- Open an agent’s menu to change its model or effort. A busy agent waits until it’s idle to switch. You can also rename a worker or move an idle worker to another session.
+- The New Session window opens with your tool, model and effort level filled in.
+- When you switch sessions, you see the last terminal screen or a loading indicator instead of a black screen. (karm-389o)
+- Dictation keeps listening as you switch agents, sessions and windows. Your words go to the agent you have selected when you stop dictating.
+- In Settings, open Developer and choose Re-run setup to sign in to your tools or see the guide again. Your sessions and settings stay as they are.
+- Under Recent errors on the Developer page, you can see the last 100 errors saved on this Mac. Select one to see when it happened, how often and what Karma was doing.
+- If Karma can’t refresh agent status, it keeps the last known status and tries again quietly.
+- If Karma loses touch with a session, you can see that it is reconnecting. If Karma cannot tell what an agent is doing, its card shows a question mark.
+- Choose Panic in Overview to pause all running sessions on this Mac except your main session. Karma asks first. This can interrupt work. Choose Resume all to bring them back.
+- If the Mac app is open when you update from 0.7.9 to 0.8.0, click Relaunch. Starting with the next update, the app waits for you to finish calls, dictation and drafts, then closes and reopens on its own, even when you start the update in Terminal.
+- If a download gets too slow, Karma reconnects. It continues where it left off if the server supports it.
+
+### Activity and schedules:
+
+- Run `karma logs` to see what happened in the last 24 hours and who requested each action. Use `karma logs --problems` to find failures and unfinished actions.
+- `karma logs changes` shows who changed a setting, rule or model. `karma logs idle` shows when Karma paused a session or put an idle agent to sleep.
+- `karma logs` also shows who changed a secret and who received it. It shows the name of the secret, never its value.
+- The activity log leaves out message text, commands, rule text and secret values.
+- Schedule a message once or have it repeat with `karma schedules add`. For example, `karma schedules add --session main manager at 09:00 'Review today’s tasks.'` asks the manager of `main` every morning at nine.
+- A scheduled message can wake an agent or resume a paused session, but it cannot start a stopped session. If your computer was asleep, Karma sends one catch-up message when it wakes.
+- Run `karma schedules list` to see when each message is due and what happened last time.
+
+### Setup and sign-in:
+
+- Setup is faster. Karma checks each tool separately, so you can choose Continue as soon as it finds one that’s signed in. (karm-gscj)
+- Choose Claude Code, Codex, Antigravity or Cursor. Karma installs it if needed. When you sign in, your main session opens without a test message.
+- When you first set up the app, only the manager starts. The builder, reviewer and copywriter start when needed.
+- After the first setup, a short guide points out your main session, your other sessions and Overview. At the end, choose a first task or type your own. You can skip it.
+- When Karma can measure a tool's download, it shows a percentage. Then the app says Installing.
+- If your main session is signed out or its AWS sign-in has expired, the app tells you and helps you sign in. If you choose Not now, a line stays in the main session.
+- In Settings, you can sign out of a tool if Karma supports it for your account. To make another top level session on this Mac your main session, choose Make main session in its menu.
+- If your primary agent tool is signed out, new sessions use the first available tool in this order: Claude Code, Codex, Antigravity, Cursor. Your own choice returns when you sign in again.
+- If an agent in a paused session on this Mac is signed out, you’ll see a sign-in button beside Resume when the tool supports signing in through the app.
+- Karma no longer opens a sign-in page on its own, whether the app is open or closed. If your AWS sign-in expires, the app tells you and you choose when to sign in.
+- If your Mac account cannot write to the shared Applications folder and Karma is not installed there, Karma offers your own Applications folder instead.
+
+### Plugins and previews:
+
+- Turn on a plugin in Settings to see its tab for Browser, Email, WhatsApp or Video.
+- Plugin switches in Settings move as soon as you click them. You can keep using Settings while Karma applies the change. (karm-2wb5)
+- Experimental plugins can still change. Some features are available only in Terminal.
+- In Browser, add profiles to stay signed in to websites. You can choose which sessions may use each profile.
+- Browser no longer mistakes a click on a dropdown option for submitting a form. (karm-tes5)
+- Entering a sign-in code one digit at a time no longer blocks unrelated pages in other browser profiles. (karm-1d4v)
+- By default, Browser allows up to 5,000 actions per site in 24 hours. Some sites have lower limits. If you reach a limit, Karma tells you how long to wait.
+- In Email, you can connect mailboxes and calendars. If a password is refused, Karma names the account and tells you what to do next.
+- You can delete any event on iCloud calendars you can edit with `karma calendar delete` in Terminal. A manager can delete only events its own session added. Deleting a repeating event removes the whole series, so Karma asks for `--series` first. (karm-btnn)
+- In Settings, open WhatsApp and scan a QR code with your phone to add an account or sign in again. (karm-r6c8)
+- If your Mac has no compatible version of Node.js, Karma downloads its own copy when you add a WhatsApp account or sign in again in Settings. (karm-3n36)
+- In WhatsApp, you can sync an account that has fallen behind or remove it from this Mac.
+- The Code review button shows how many reviews are waiting when the plugin is on. Select a review to open it in your browser. You can include requests sent to your team.
+- Turn on the Coffee plugin to see its button for keeping your Mac awake.
+- Meetings is now part of Karma, so there is no plugin to install. Recording is off until you turn it on in Settings under Meetings. You can also read, search and delete your transcripts there, choose how long to keep recordings and pick a speech model.
+- In Video, you can record your screen, camera and microphone together and play finished films.
+- In Video, choose how much disk space stays free after downloads and imports. Karma starts with 5 GB. (karm-82x4)
+- To make 3D films with the experimental Video plugin, install Blender separately. On a Mac, `karma video` finds it in Applications and shows the next steps. Before rendering a film locally, Karma checks for ffmpeg and ffprobe. (karm-v8jm, karm-1iu3)
+- The Video plugin can also write captions on your computer without uploading your audio. If the speech model is missing, it downloads it only after you agree.
+- Ask the session’s manager to show you a file or web page with `karma preview`. Open it from Artifacts to read it in the app. You can also open a web page in your browser or show a file in Finder.
+- You can read formatted Markdown, tables, PDFs and images in previews. Web pages can now show questions and ask for camera or microphone access.
+
+### WhatsApp and transcription:
+
+- On a Mac, use `karma whatsapp follow` to let a session’s manager follow one number in a direct chat or a group. By default, Karma waits for a minute of quiet before sharing the new messages.
+- Karma transcribes voice messages in followed chats on this Mac. The first time, it downloads a speech model of about 82 MB if you don’t already have it.
+- Run `karma whatsapp code` to sync WhatsApp and find a recent sign-in code.
+- Run `karma transcribe FILE` to turn speech in an audio or video file into text on your computer. Use `--language` to choose the language.
+- On Intel Macs, Karma now prefers its own faster speech recognition program over the Homebrew version. (karm-s4kv)
+
+### Sessions and updates:
+
+- After your computer restarts, only the managers of running sessions return automatically. Each manager learns which agents were active and can wake them as needed.
+- When you resume a paused session, its manager sees which agents the pause interrupted.
+- Before restarting an idle agent automatically, Karma checks for work still running in the background.
+- Use the gear in a session or `karma settings set KEY VALUE --session NAME` to change that session’s model, permissions or limits. Everything else uses your defaults.
+- In Claude Code or Codex, choose a model family to follow new versions automatically. Choose a specific version to stay with it.
+- `karma sessions` groups the commands for managing sessions. Short commands such as `karma start` and `karma stop` still work.
+- You can ask the manager of `main` to move any other session on this computer under another session or back to you.
+- If you let Karma pause idle sessions, an agent that is signed out no longer keeps its session open.
+- When an agent asks to start another, Karma waits if memory is low or the processor stays busy. It explains why and starts the new agent automatically when the computer has room.
+- If your computer is running critically low on memory, disk space or available processes, Karma can pause all sessions except `main`. On Linux, low memory only brings a warning. The manager of `main` gets a message explaining why.
+- Run `karma panic` to pause those sessions yourself. Use `karma open NAME` to bring a session back.
+- Compatible updates keep your sessions running. When an update needs to restart sessions, Karma tells you before it starts.
+- When an update restarts sessions, your main session comes back first. You can use it while the others start.
+- Use `karma update list` to see which versions you can install. To go back to an earlier version, pass its number to `karma update`.
+- If an update fails, the Mac app explains what happened and what to try next.
+- An update no longer counts as failed only because one of your tools is signed out.
+- After an update, Karma removes unused copies of the app that earlier updates left in your Applications folder. Each one can take up to 260 MB.
+- When many agents are open, background usage checks reuse earlier results to save processor time. (karm-qcef)
+- After a few days away, `karma usage` can show a dated report from the last seven days. Limits it can’t verify are marked unavailable.
+
+### Working with agents:
+
+- Set standing instructions with `karma rules`. Agents receive them when they start or resume.
+- Rules you set in `main` apply to every session. A manager can add rules for its own session and the sessions it manages.
+- Tasks is now built into Karma. You can use `karma tasks` without installing a plugin.
+- By default, a manager must mark a task ready before an agent can claim it. Closing a task still needs your approval.
+- When you interrupt an agent, Karma reports any commands still running in the background. If a Codex approval request is cut off, Karma tells you to check the terminal for the full command.
+- Run `karma tools logout TOOL` in a terminal to sign out of a tool, or use Settings in the app. Only you can do this, not an agent.
+- Karma can open and resume older Codex conversations after Codex has compressed them.
+- If you are signed in to Cursor, Karma now recognizes it when the `agent` and `cursor-agent` commands belong to the same installation.
+- `karma secrets` lists saved names by owner. The first time you save a secret, Karma creates an encrypted vault on this computer.
+- Use `karma secrets restrict` to choose which sessions can use a secret. `karma secrets duplicates` finds matching entries without displaying their values.
+- Backups can include saved secrets and their history. Keep your recovery code to restore them, including email and calendar passwords.
+- The terminal command `karma dictate` and its F9 and F10 shortcuts have been removed. You can still dictate in the Mac app.
+- The `events` plugin and its notification sounds have been removed.
+
+### If you already use call recording:
+
+- While Karma records a call, you can see the recording indicator at the bottom of the window. Open Meetings from there.
+- Unless you chose a speech model, Karma picks one for the language you set for calls.
+- `karma audio` is now `karma meetings`. Your choice to record calls or leave recording off carries over.
+- Use `karma meetings repair` in place of `karma audio restart` if the recorder needs attention.
+- Use `karma meetings transcripts latest` to read your latest transcript. To delete a call with its transcript and recording, run `karma meetings transcripts delete ID`.
+- Calls under three minutes no longer get a transcript or appear in the list. Run `karma settings set transcription.minimum` with `off`, `1m`, `2m`, `3m` or `5m` to change the limit.
+- By default, Karma keeps the recording of a new call for at least a day, and deletes it only after its transcript is complete and checked. It keeps the transcript, and any recording it could not transcribe.
+- Recordings from before this update keep their old limit, normally the newest 20. If you choose how long to keep recordings, in Settings under Meetings, your choice also counts for them.
+- Switching call apps can leave a short gap in a recording. If system audio stops, the recording can continue with only your microphone.
+- A recording can show `LOSS` when several short gaps add up. Use `karma meetings verify latest` to check the most recent call.
+
+### Skills and command help:
+
+- The agent skill changed.
+- The manager skill changed.
+- The browser-comment skill changed.
+- The karma-browser skill changed.
+- The karma-code-review skill changed.
+- The karma-meetings skill changed.
+- The karma-tasks skill changed.
+- The karma-video skill changed.
+- Help changed: karma, karma agents, karma sessions archive, karma backup, karma backup destination, karma backup destination add, karma backup destination list, karma backup destination remove, karma backup estimate, karma backup list, karma backup schedule, karma backup status, karma browser, karma browser cdp, karma browser click, karma browser close, karma browser compose-text, karma browser confirm, karma browser dismiss-consent, karma browser dismiss-overlays, karma browser fill, karma browser import, karma browser inspect, karma browser login, karma browser open, karma browser popups, karma browser popups adopt, karma browser popups list, karma browser press, karma browser profiles, karma browser profiles add, karma browser profiles close, karma browser profiles import, karma browser profiles remove, karma browser profiles rename, karma browser profiles restrict, karma browser profiles show, karma browser query, karma browser read, karma browser reap-stale, karma browser screenshot, karma browser scroll, karma browser set-fields, karma browser tabs, karma browser tabs close, karma browser tabs open, karma browser type, karma browser upload, karma browser windows, karma browser windows back, karma browser windows close, karma browser windows front, karma browser windows hide, karma browser windows open, karma browser windows show, karma calendar, karma code-review status, karma sessions delete, karma doctor, karma email, karma init, karma sessions interrupt, karma sessions, karma sessions main, karma human, karma logs, karma logs events, karma logs changes, karma logs idle, karma logs delivery, karma machine, karma meetings, karma meetings export, karma meetings list, karma meetings off, karma meetings on, karma meetings repair, karma meetings reset, karma meetings status, karma meetings transcribe, karma meetings transcripts, karma meetings transcripts get, karma meetings transcripts latest, karma meetings transcripts list, karma meetings verify, karma new, karma open, karma sessions pause, karma panic, karma plugins, karma plugins install, karma plugins list, karma plugins search, karma plugins uninstall, karma sessions rename, karma sessions restart, karma restore, karma rules, karma rules add, karma rules edit, karma rules move, karma rules remove, karma rules history, karma secrets, karma secrets set, karma secrets get, karma secrets run, karma secrets restrict, karma secrets transfer, karma secrets remove, karma secrets history, karma secrets restore, karma secrets purge-history, karma secrets duplicates, karma settings, karma settings get, karma settings ls, karma settings reset, karma settings set, karma settings unset, karma social, karma social account, karma social add, karma social agent, karma social approve, karma social brand, karma social calendar, karma social close, karma social code, karma social drop, karma social edit, karma social follow, karma social give, karma social list, karma social log, karma social login, karma social next, karma social not-posted, karma social open, karma social posted, karma social sending, karma social serve, karma social show, karma social signin, karma social stop, karma social take, karma social unknown, karma sessions start, karma sessions stop, karma tasks list, karma tools, karma tools update, karma tools login, karma tools logout, karma tools primary, karma sessions transfer, karma sessions unarchive, karma transcribe, karma uninstall, karma update, karma update list, karma usage, karma video, karma whatsapp, karma whatsapp accounts, karma whatsapp link, karma whatsapp relink, karma whatsapp unlink, karma whatsapp contacts, karma whatsapp chats, karma whatsapp read, karma whatsapp search, karma whatsapp sync, karma whatsapp send, karma whatsapp media, karma whatsapp media download, karma whatsapp access, karma whatsapp access grant, karma whatsapp access revoke, karma whatsapp access list, karma whatsapp access show, karma whatsapp access close, karma whatsapp access open, karma agent, karma agent create, karma agent deactivate, karma agent goal, karma agent restart, karma agent see, karma code-review reviewed, karma code-review sync, karma crew, karma crew history, karma crew inbox, karma crew read, karma crew tell, karma meetings debug, karma meetings debug acceptance, karma meetings debug devices, karma meetings debug logs, karma meetings debug probe, karma meetings debug selftest, karma meetings salvage, karma models, karma preview, karma schedules, karma schedules add, karma schedules list, karma schedules remove, karma schedules run, karma slack, karma social engagement, karma tasks, karma tasks claim, karma tasks comment, karma tasks dep, karma tasks dep add, karma tasks dep remove, karma tasks edit, karma tasks file, karma tasks ready, karma tasks report, karma tasks search, karma tasks show, karma tasks status, karma tools disable, karma tools enable, karma tools install.
+
+### Known issues:
+
+- If a tool asks the same question twice in a row, the second request can be easy to miss. Check the agent’s terminal if it stops making progress.
+- When you reopen a long conversation, you may see “Waiting for an unknown screen” while the tool starts. Give it time to finish drawing the screen.
+- In a short terminal window, Claude Code can show only the first choice when it asks you to approve a plan. Make the window taller so you can see all the choices before answering.
+- If Claude Code refuses a command such as `karma ls | head`, run `karma ls` on its own.
+- If Codex saves its login in the Mac keychain, signing in from a separate terminal can leave an agent marked as signed out. Sign in to OpenAI in the app or send a message in that agent’s terminal.
+- If you want Codex to use the model named in your project settings, choose it in Karma too. Karma’s default can take precedence when you have no personal model preference.
+- With Codex 0.178.0 or later, a new agent can treat a goal as a single request. Check whether the goal is active before you leave it to run.
+- Cursor’s first setup check can take about a minute. If Cursor rejects a model or effort level, choose one your plan includes in Settings.
+- Cursor can report that a turn failed without saying why. Open the agent’s terminal to see the error.
+- If you switch Cursor accounts and still see the old account’s usage, run `karma usage --refresh`.
+- If several agents share an account, you may see the same usage limit notice more than once.
+- Cursor and Antigravity can accept a goal even when Karma cannot confirm it. Check the agent’s terminal before setting the goal again.
+- Antigravity can keep working after Karma says it was interrupted. Check the terminal before starting another task.
+- Pi can stop partway through a task when it shortens a long conversation. Ask it to continue if the task is unfinished.
+- If Pi picks its own Amazon Bedrock model, Karma may miss an expired AWS sign-in until Pi starts work. Choose the Bedrock model in Karma to see warnings sooner.
+- An update that restarts many sessions can take several minutes. Wait for it to finish before trying again.
+
 ## 0.7.9
 
 - Claude agents now start again when a real `skills` folder, `settings.json`, or another personal
