@@ -185,7 +185,7 @@ record_binary() {
     if ! { mkdir -p "$receipt_dir" && receipt=$(mktemp "$receipt_dir/.installed-binary.XXXXXX") &&
         printf '%s\n' "$1" > "$receipt" && mv -f "$receipt" "$receipt_dir/installed-binary"; }; then
         [ -z "$receipt" ] || rm -f "$receipt" || :
-        printf '%s\n' 'Warning: the Karma Yoga CLI location could not be recorded. The app will try its standard binary paths.' >&2
+        printf '%s\n' 'Warning: the Karma CLI location could not be recorded. The app will try its standard binary paths.' >&2
     fi
 }
 usage='Usage: curl -fsSL https://karmayogaapp.com/install.sh | sh -s -- [--dev]'
@@ -285,9 +285,39 @@ progress() {
     [ -n "$total_size" ] && [ -f "$work/archive" ] || return 0
     printf '%s of %s MB' "$(megabytes "$(size "$work/archive")")" "$(megabytes "$total_size")"
 }
+download() {
+    download_url=$1 download_path=$2 retries=2
+    shift 2
+    fresh=yes
+    [ ! -e "$download_path" ] || fresh=no
+    while :; do
+        code=0 speed=100000
+        [ "$retries" != 0 ] || speed=5000
+        http=$(curl -fsL "$download_url" -o "$download_path" --connect-timeout 25 \
+            --speed-limit "$speed" --speed-time 20 --write-out '%{http_code}' "$@") || code=$?
+        if [ "$#" -gt 0 ] && { [ "$code" = 33 ] || [ "$http" = 416 ]; }; then
+            set --
+            retries=0
+            continue
+        fi
+        [ "$code" != 0 ] || return 0
+        [ "$http" != 404 ] || return 1
+        if [ "$retries" = 0 ]; then
+            [ "$code" != 28 ] || fail 'The download is very slow. Nothing was changed. Please try again.' download_failed
+            return 1
+        fi
+        case "$http:$code" in
+            408:*|429:*|500:*|502:*|503:*|504:*) sleep "$((3 - retries))" ;;
+            *:18|*:28|*:52|*:56|*:92) ;;
+            *) return 1 ;;
+        esac
+        retries=$((retries - 1))
+        case "$fresh:$http" in yes:200|yes:206) set -- -C - ;; esac
+    done
+}
 fetch() {
-    curl -fsIL "$base/$version/$1" 2>/dev/null | sed -n 's/^[Cc]ontent-[Ll]ength: *\([0-9][0-9]*\).*/\1/p' > "$work/length" || :
-    curl -fsL "$base/$version/$1" -o "$work/archive"
+    curl -fsIL "$base/$version/$1" --max-time 5 2>/dev/null | sed -n 's/^[Cc]ontent-[Ll]ength: *\([0-9][0-9]*\).*/\1/p' > "$work/length" || :
+    download "$base/$version/$1" "$work/archive"
 }
 base=${KARMA_RELEASE_URL:-$releases}
 dest=${KARMA_INSTALL_DIR:-$HOME/.local/bin}
@@ -296,12 +326,12 @@ analytics 'done' started
 work=$(mktemp -d) || { analytics install_failed workspace_unavailable; exit 1; }
 trap 'stop; rm -rf "$work"' EXIT
 trap 'analytics install_failed interrupted; exit 1' HUP INT TERM
-curl -fsL "$base/latest" -o "$work/latest" || fail 'Could not reach the Karma Yoga CLI releases. Check your internet connection, then try again.' latest_unreachable
-version=$(cat "$work/latest") || fail 'The Karma Yoga CLI release version is invalid.' invalid_version
-case "$version" in ''|.*|*[!a-zA-Z0-9.-]*) fail 'The Karma Yoga CLI release version is invalid.' invalid_version ;; esac
+download "$base/latest" "$work/latest" || fail 'Could not reach the Karma CLI releases. Check your internet connection, then try again.' latest_unreachable
+version=$(cat "$work/latest") || fail 'The Karma CLI release version is invalid.' invalid_version
+case "$version" in ''|.*|*[!a-zA-Z0-9.-]*) fail 'The Karma CLI release version is invalid.' invalid_version ;; esac
 first='' total=5 doing='Updating to' finished=Updated
 [ -e "$dest/karma" ] || first=1 total=4 doing=Installing finished=Installed
-printf '%s◆%s  %sKarma Yoga CLI%s\n   %s%s %s%s\n\n' "$orange" "$reset" "$bold" "$reset" "$dim" "$doing" "$version" "$reset"
+printf '%s◆%s  %sKarma CLI%s\n   %s%s %s%s\n\n' "$orange" "$reset" "$bold" "$reset" "$dim" "$doing" "$version" "$reset"
 begin 1 'Check platform'
 case "$(uname -s)" in
     Darwin)
@@ -311,7 +341,7 @@ case "$(uname -s)" in
         case "$(uname -m)" in
             arm64) arch=arm64 about='macOS · Apple Silicon' ;;
             x86_64) arch=x86_64 about='macOS · Intel' ;;
-            *) fail 'Karma Yoga CLI supports macOS on arm64 and x86_64.' unsupported_arch ;;
+            *) fail 'Karma CLI supports macOS on arm64 and x86_64.' unsupported_arch ;;
         esac
         ;;
     Linux)
@@ -320,40 +350,41 @@ case "$(uname -s)" in
         case "$(uname -m)" in
             x86_64|amd64) arch=x86_64 ;;
             aarch64|arm64) arch=aarch64 ;;
-            *) fail 'Karma Yoga CLI supports Linux on x86_64 and aarch64.' unsupported_arch ;;
+            *) fail 'Karma CLI supports Linux on x86_64 and aarch64.' unsupported_arch ;;
         esac
         about="Linux · $arch" ;;
-    MINGW*|MSYS*|CYGWIN*) fail 'On Windows, install Karma Yoga CLI inside WSL2 using the Linux installer.' unsupported_os ;;
-    *) fail 'Karma Yoga CLI supports macOS and Linux. On Windows, install it inside WSL2.' unsupported_os ;;
+    MINGW*|MSYS*|CYGWIN*) fail 'On Windows, install Karma CLI inside WSL2 using the Linux installer.' unsupported_os ;;
+    *) fail 'Karma CLI supports macOS and Linux. On Windows, install it inside WSL2.' unsupported_os ;;
 esac
-[ "$releases" != https://dev.karmayogaapp.com ] || [ "$platform" = macos ] || fail 'Karma Yoga CLI dev builds are available on macOS only.' unsupported_os
+[ "$releases" != https://dev.karmayogaapp.com ] || [ "$platform" = macos ] || fail 'Karma CLI dev builds are available on macOS only.' unsupported_os
 analytics 'done' platform_detected
 tick "$about"
 begin 2 'Download release' progress
 name="karma-$version-$platform-$arch$suffix.tar.gz"
+download_error='Could not download Karma. Check your connection and try again.'
 if ! fetch "$name"; then
-    [ "$platform" = macos ] && [ "$arch" != universal ] || fail 'Could not download Karma Yoga CLI.' download_failed
+    [ "$platform" = macos ] && [ "$arch" != universal ] || fail "$download_error" download_failed
     # Older releases have only a universal archive.
     name="karma-$version-macos-universal$suffix.tar.gz"
-    fetch "$name" || fail 'Could not download Karma Yoga CLI.' download_failed
+    fetch "$name" || fail "$download_error" download_failed
 fi
 analytics 'done' downloaded
 tick "$(megabytes "$(size "$work/archive")") MB"
 begin 3 'Verify download'
-curl -fsL "$base/$version/$name.sha256" -o "$work/checksum" || fail 'Could not download the Karma Yoga CLI checksum.' checksum_unavailable
-read -r digest filename rest < "$work/checksum" || fail 'The Karma Yoga CLI checksum is invalid.' checksum_invalid
-[ "$filename" = "$name" ] && [ -z "$rest" ] && [ "${#digest}" = 64 ] || fail 'The Karma Yoga CLI checksum is invalid.' checksum_invalid
-case "$digest" in *[!a-fA-F0-9]*) fail 'The Karma Yoga CLI checksum is invalid.' checksum_invalid ;; esac
+download "$base/$version/$name.sha256" "$work/checksum" || fail 'Could not get the verification file. Check your connection and try again.' checksum_unavailable
+read -r digest filename rest < "$work/checksum" || fail 'The Karma CLI checksum is invalid.' checksum_invalid
+[ "$filename" = "$name" ] && [ -z "$rest" ] && [ "${#digest}" = 64 ] || fail 'The Karma CLI checksum is invalid.' checksum_invalid
+case "$digest" in *[!a-fA-F0-9]*) fail 'The Karma CLI checksum is invalid.' checksum_invalid ;; esac
 if command -v sha256sum >/dev/null 2>&1; then
-    actual=$(sha256sum "$work/archive") || fail 'Could not verify the Karma Yoga CLI checksum.' checksum_failed
+    actual=$(sha256sum "$work/archive") || fail 'Could not verify the Karma CLI checksum.' checksum_failed
 else
-    actual=$(shasum -a 256 "$work/archive") || fail 'Could not verify the Karma Yoga CLI checksum.' checksum_failed
+    actual=$(shasum -a 256 "$work/archive") || fail 'Could not verify the Karma CLI checksum.' checksum_failed
 fi
-[ "${actual%% *}" = "$digest" ] || fail 'The Karma Yoga CLI download failed its checksum check. Run the installer again. If it happens again, contact hello@karmayogaapp.com.' checksum_failed
+[ "${actual%% *}" = "$digest" ] || fail 'The Karma CLI download failed its checksum check. Run the installer again. If it happens again, contact hello@karmayogaapp.com.' checksum_failed
 analytics 'done' checksum_verified
-[ "$("$tar" -tzf "$work/archive" 2>/dev/null)" = karma ] || fail 'The Karma Yoga CLI release archive is invalid.' archive_invalid
-"$tar" -xzf "$work/archive" -C "$work" 2>/dev/null || fail 'Could not extract Karma Yoga CLI.' extract_failed
-[ -f "$work/karma" ] && [ ! -L "$work/karma" ] || fail 'The Karma Yoga CLI release binary is invalid.' binary_invalid
+[ "$("$tar" -tzf "$work/archive" 2>/dev/null)" = karma ] || fail 'The Karma CLI release archive is invalid.' archive_invalid
+"$tar" -xzf "$work/archive" -C "$work" 2>/dev/null || fail 'Could not extract Karma CLI.' extract_failed
+[ -f "$work/karma" ] && [ ! -L "$work/karma" ] || fail 'The Karma CLI release binary is invalid.' binary_invalid
 analytics 'done' extracted
 tick ''
 shown=$dest
@@ -366,7 +397,7 @@ done
 detail="$shown/karma" after='Restart sessions'
 [ -n "$first" ] || boundary='Restarting [0-9][0-9]* sessions*'
 begin 4 'Install executable' restarting
-[ ! -d "$dest/karma" ] || fail 'The Karma Yoga CLI install path is a directory.' install_path_is_directory
+[ ! -d "$dest/karma" ] || fail 'The Karma CLI install path is a directory.' install_path_is_directory
 if ! KARMA_INSTALL_NOTICE_FD=3 "$work/karma" update --install "$dest/karma" --json 3>&1 > "$work/out" 2> "$work/err"; then
     stop
     # karma's error as it gave it, unwrapped from its JSON, after a sentence naming the product.
@@ -376,10 +407,13 @@ if ! KARMA_INSTALL_NOTICE_FD=3 "$work/karma" update --install "$dest/karma" --js
         reason=install_failed
         if [ -d "$dest" ] && [ ! -w "$dest" ]; then reason=install_dir_not_writable; fi
         case "$error" in *'Permission denied'*|*'Read-only file system'*) reason=install_dir_not_writable ;; esac
+        if [ "$reason" = install_dir_not_writable ]; then
+            fail "Karma could not write to $shown. Check the folder permissions and try again." "$reason"
+        fi
     fi
-    case "$error" in *'Karma Yoga CLI'*) fail "$error." "$reason" ;; esac
-    if [ "$n" = 4 ]; then fail "Karma Yoga CLI could not finish the installation. $error." "$reason"; fi
-    fail "Karma Yoga CLI was installed, but restarting its sessions failed. $error." "$reason"
+    case "$error" in *'Karma CLI'*|*'Karma Yoga CLI'*) fail "$error." "$reason" ;; esac
+    if [ "$n" = 4 ]; then fail "Karma CLI could not finish the installation. $error." "$reason"; fi
+    fail "Karma CLI was installed, but restarting its sessions failed. $error." "$reason"
 fi
 analytics 'done' installed
 stop
@@ -414,7 +448,7 @@ if [ -n "$tty" ]; then
     printf '%s%s%s\n' "$dim" "$rule" "$reset"
 fi
 if [ -n "$current" ]; then
-    printf '\n%s✓%s Karma Yoga CLI %s is up to date.\n' "$green" "$reset" "$version"
+    printf '\n%s✓%s Karma CLI %s is up to date.\n' "$green" "$reset" "$version"
 else
     printf '\n%s%s✓ %s successfully%s\n\n' "$green" "$bold" "$finished" "$reset"
     printf '%sVersion%s   %s\n%sLocation%s  %s\n' "$dim" "$reset" "$version" "$dim" "$reset" "$shown/karma"
@@ -464,4 +498,4 @@ if [ -n "$path" ]; then
         case "$shown" in *[!A-Za-z0-9_./~+-]*) init="\"$path_dir/karma\"${init#karma}" ;; *) init=$shown/$init ;; esac
     fi
 fi
-if [ -n "$first" ]; then printf 'Run %s%s%s to set up your agents with Karma Yoga CLI\n' "$bold" "$init" "$reset"; fi
+if [ -n "$first" ]; then printf 'Run %s%s%s to set up your agents with Karma CLI\n' "$bold" "$init" "$reset"; fi
