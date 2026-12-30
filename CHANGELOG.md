@@ -1,5 +1,77 @@
 # Changelog
 
+## 0.8.1
+
+### Messages and sessions:
+
+- Messages between agents go through a new message system. If an agent isn’t ready, Karma keeps trying for up to an hour. If Karma can’t deliver a message, it tries to tell the sender.
+- If messages don’t arrive, open Settings, then Developer, and choose Old next to Message system. You can switch back at any time.
+- Updating from 0.8.0 restarts your running sessions once unless the new message system was already on. They keep their conversations.
+- A message from a person, another session’s manager or a followed WhatsApp chat wakes a paused session when its manager is signed in, unless Panic paused it (only you or `main` can wake a session after Panic). Waking a session from WhatsApp gives the sender no extra permissions.
+- Karma can group waiting notices, oldest first.
+- Codex 0.178.0 or later uses persistent mode for goals instead of treating a goal as a single request. You can’t pause or resume those goals.
+
+### In the Mac app:
+
+- Previews open in a floating window that you can move by its bar and resize from its edges, and Karma remembers where you put it. In 0.8.0 they filled the window.
+- Previews can play local audio and video files, show code, patches and growing logs with Find, and show JSON files in an expandable tree.
+- To preview a file, point to its path in a local agent’s terminal and click when the pointer turns into a hand.
+- When you switch to an agent, Karma can show its last screen while the terminal loads.
+- Usage opens with your saved numbers right away, shows refresh progress while checks run, refreshes only when needed and clears old forecasts if a check fails.
+- The Coffee cup is gone from the macOS menu bar. The one in Karma’s own top bar stays, and Coffee status now tells you what happens when you close the lid and how long it will wait while idle.
+- In Settings, you can manage standing Rules, Secrets and Schedules by session, including each schedule’s last five runs, without displaying secret values.
+- When your AWS sign-in expires, Karma asks you to sign in right over that agent and leaves a sign-in button there if you close the prompt.
+- In Settings, when Email or WhatsApp is installed, Email and calendar and WhatsApp appear under Comms right after Plugins, while Meetings stays its own tab.
+- Email and calendar are now one plugin in Settings and `karma plugins`, while `karma calendar` stays its own command and existing calendar setups keep working.
+- In Settings, open General to turn on Conversation view if you want to switch agents between Conversation and Terminal. It is off by default.
+- In Conversation view, Karma can show the reason Pi gives for a failed turn.
+- In Settings, Virtual display shows who is using the display, lets you turn it off until you turn it back on, choose where agents open their browser, use Show window or Put back for browser windows and open a read only Live picture.
+- Under Try it on the Virtual display page, you can turn the display on by hand and choose whether it goes away at once, stays 10 minutes or stays on after its last use. The default is 10 minutes. Even when it stays on, Karma can turn off an unused display when you close the lid or connect an external screen.
+- Karma keeps the notifications and bells of Claude Code, Codex, Cursor and Antigravity quiet in its own sessions by default, including a notification program set in Codex. Notifications you added as Claude Code hooks still appear.
+- Virtual display is built into Karma on Mac for Coffee and Karma’s browser. Run `karma vdisplay status` to see who is using it. Outside a session, `off` keeps it off until you run `on`. In a session, those commands request or release the display for that session. Use `coffee` and `browser` to choose what may use it, and `show` and `hide` to move a browser window to your screen and back.
+
+### WhatsApp:
+
+- You can follow WhatsApp groups created by your linked accounts, register other people in a group with what they may ask for, and edit their requests under People in WhatsApp settings.
+- A new WhatsApp follow of another person’s number in a direct chat is refused. Existing follows keep working.
+- `karma whatsapp read` shows the newest 30 messages unless you ask for more, with older pages available.
+- `karma whatsapp search` can filter by chat, sender and date, and `karma whatsapp` can list, inspect and create groups and change your account or group picture.
+- When a session follows a whole WhatsApp group, it now recognizes voice messages from your own phone, and files show how to download them beside their captions.
+
+### Browser, email, calendar and recordings:
+
+- Browser can take whole page screenshots, upload several files at once and save downloads started by clicking a button.
+- Email threads now include your sent replies, you can mark an email read or unread, `karma calendar free` lists free times, and Karma checks for conflicts before booking or moving an event.
+- Recording with Karma Video no longer triggers call recording detection. Manual meeting transcription resumes after Mac sleep, and new transcription jobs wait until the Mac fully wakes.
+
+### Skills and command help:
+
+- The karma-browser skill changed.
+- The karma-code-quality skill changed.
+- The karma-vdisplay skill changed.
+- Help changed: karma, karma backup, karma backup status, karma backup verify, karma browser, karma browser download, karma browser inspect, karma browser open, karma browser read, karma browser screenshot, karma browser upload, karma browser wait, karma browser windows hide, karma browser windows show, karma calendar, karma code-quality, karma code-quality check, karma code-quality complexity, karma code-quality deadcode, karma code-review add, karma code-review human, karma code-review posted, karma code-review show, karma code-review status, karma code-review sync, karma coffee, karma email, karma restore, karma slack read, karma usage, karma vdisplay, karma vdisplay status, karma vdisplay on, karma vdisplay off, karma vdisplay capture, karma vdisplay windows, karma vdisplay tree, karma vdisplay click, karma vdisplay move, karma vdisplay drag, karma vdisplay scroll, karma vdisplay type, karma vdisplay key, karma video, karma whatsapp read, karma whatsapp search, karma whatsapp access show, karma backup destination, karma backup destination list, karma backup list, karma backup schedule, karma code-review amend, karma code-review claim, karma code-review mark, karma code-review outcome, karma code-review release, karma code-review reviewed, karma whatsapp.
+
+### Known issues:
+
+- If a tool asks the same question twice in a row, the second request can be easy to miss. Check the agent’s terminal if it stops making progress.
+- When you reopen a long conversation, you may see “Waiting for an unknown screen” while the tool starts. Give it time to finish drawing the screen.
+- In a short terminal window, Claude Code can show only the first choice when it asks you to approve a plan. Make the window taller so you can see all the choices before answering.
+- If Claude Code refuses a command such as `karma ls | head`, run `karma ls` on its own.
+- If Codex saves its login in the Mac keychain, signing in from a separate terminal can leave an agent marked as signed out. Sign in to OpenAI in the app or send a message in that agent’s terminal.
+- If you want Codex to use the model named in your project settings, choose it in Karma too. Karma’s default can take precedence when you have no personal model preference.
+- Cursor’s first setup check can take about a minute. If Cursor rejects a model or effort level, choose one your plan includes in Settings.
+- Cursor can report that a turn failed without saying why. Open the agent’s terminal to see the error.
+- If you switch Cursor accounts and still see the old account’s usage, run `karma usage --refresh`.
+- If several agents share an account, you may see the same usage limit notice more than once.
+- Cursor and Antigravity can accept a goal even when Karma cannot confirm it. Check the agent’s terminal before setting the goal again.
+- Antigravity can keep working after Karma says it was interrupted. Check the terminal before starting another task.
+- Pi can stop partway through a task when it shortens a long conversation. Ask it to continue if the task is unfinished.
+- If Pi picks its own Amazon Bedrock model, Karma may miss an expired AWS sign-in until Pi starts work. Choose the Bedrock model in Karma to see warnings sooner.
+- An update that restarts many sessions can take several minutes. Wait for it to finish before trying again.
+- Your screen can go dark for a moment when the virtual display turns on or off. By default, Karma keeps an unused display on for up to 10 minutes, so this happens less often.
+- On some Macs, the built-in screen can also change its size for a moment when the virtual display turns on.
+- A window of another app can land on the virtual display, where you cannot see it. To bring it back, turn off the Virtual display switch in Settings or run `karma vdisplay off` outside a session. Karma minimizes hidden browser windows and keeps their tabs open. Turn the switch back on to let Coffee and hidden browsers use the display again.
+
 ## 0.8.0
 
 ### Who can read your accounts:
