@@ -1,5 +1,82 @@
 # Changelog
 
+## 0.8.2
+
+### Messages and sessions:
+
+- When an agent asks a question that Karma can read, you can answer it in the Mac app without opening its terminal. Show all of it opens the full text of a long command, as far as Karma could read it. Some questions let you tick several choices or answer in your own words.
+- If an agent’s question about a command or an edit waits ten minutes, Karma can send it to your phone on WhatsApp. For that, link two WhatsApp accounts of your own, and let the session, its owner or `main` follow your phone in a direct chat or in a group with only your accounts in it. Reply yes or no to exactly that message while the question is still open, and Karma answers it once. Questions that Karma recognizes as passwords, sign ins or payments, and commands it can’t read whole, stay on your Mac.
+- `main` can answer ordinary questions for the managers of other sessions, one at a time and never with “always”. Karma leaves questions it recognizes as personal to you, such as passwords, sign in codes, payments, messages to other people and deleting for good.
+- In Settings, open General to find “Main may answer safety checks for me”. It is on by default, and you can turn it off. It is for Claude Code’s question “Run anyway?”. Karma shows you what `main` answered and why, and What it was shows the command.
+- When you park an agent, the messages already waiting for it stay until the agent wakes, even longer than an hour. A new message wakes it and brings the others along.
+- When Claude Code asks “Run anyway?”, a message that arrives in the meantime no longer answers the question.
+- When a session doesn’t start and Karma recognizes why, the Mac app says what happened and offers a next step, such as Sign in, Open Settings or Try again.
+- If a waiting message fails and the agent that sent it is parked or gone, the manager of that agent’s session is told.
+- After you renew your AWS sign in outside the app, Karma checks again and can continue a paused `main`.
+
+### In the Mac app:
+
+- Set up Amazon Bedrock for Claude Code and Codex in Settings or during setup without editing a file. If the settings are yours and not your company’s, you can stop using it there too, or undo the last change you made on that page.
+- When a project brings its own MCP servers and Claude Code asks about them, choose Use them or Continue without them in the app.
+- If a question card offers Start it again, you can restart that one agent with a click. It keeps its conversation.
+- When a session continues by itself after a usage limit, Karma shows the time if it is known.
+- When an agent starts with a replacement for a model that is no longer offered, Karma names the old model and the new one.
+- Conversation view opens at the end, usually with the last 24 hours and up to 100 messages, and keeps your place while you scroll. Load older messages at the top when you need them. You turn the view on in Settings, under General.
+- Dictation works in Conversation view.
+- What an agent tells you directly appears in its own speech bubble in Conversation view.
+- The Code Review button hides when the open session has no reviews.
+- Usage opens with the numbers Karma saved last and refreshes them when they are due. Agents that Karma saw crash no longer count when it advises you to run fewer.
+- Reset position and size puts a preview back where it first opened. Previews close toward their row when you can see it, and they play WebM files that your Mac supports.
+- When you turn Coffee off, the virtual display goes away at once unless something else still uses it, such as an agent’s browser. When you turn the virtual display itself off, hidden browser windows may be minimized, and their tabs stay open.
+- If a window of another app lands on the virtual display and Karma has Accessibility access, Karma tries to move it back to your screen.
+- Karma leaves the notification settings of Claude Code, Codex, Cursor and Antigravity as you set them.
+- In Settings, under Tools, you can sign out of Antigravity 1.5.28 or later if you signed in through Karma.
+
+### WhatsApp:
+
+- Karma keeps trying to reconnect a followed chat when WhatsApp refuses for a while. If WhatsApp signs you out, link the account again.
+- If a running agent shows for ten minutes that its tool is signed out, Karma can tell you once on WhatsApp, in the chat that `main` follows. This now includes Claude Code.
+- The notices that Karma gives an agent, about a WhatsApp message or a post that is due for example, are shorter and use less of your plan.
+- A manager can answer with text in the group its session follows without `--confirm-human`.
+
+### Recordings and films:
+
+- Karma brings its own small ffmpeg for recording calls on a Mac, so you don’t have to install one. An ffmpeg you installed yourself is still used first.
+- With ffmpeg 9.1, Karma records your microphone again as well as the other side of a call.
+- Add `--engine karma` to `karma video render` or `karma video frame` to draw 3D shots that have no renderer of their own with Karma’s engine. It is experimental, needs a Mac, and the known issues list its limits.
+- Before Karma downloads the browser for films, it tells you roughly how big it is.
+
+### Slack, an experimental plugin:
+
+- `karma slack` can show a single message, save a file and look up a person, and you can attach files or a text snippet to a message or reply.
+- `karma slack catch-up` reads from your saved time, or from 24 hours ago on the first run. It changes nothing in Slack and does not move your saved time. To move it, run the `karma slack catch-up mark` command that is shown after a run you can mark. A scheduled catch-up needs both commands.
+- A catch-up reads at most 5 days back by itself, and says from when it skipped older activity. `--since-saved` starts at your saved time. Very busy chats, threads and searches can still be cut. Karma names what it cut and the command that reads the rest.
+- You or the manager of the session can move an old saved time forward with `karma slack catch-up mark --to now --confirm-human`, or give a time instead of `now`.
+- `karma slack outbox save` and `catch-up --dry-run` are gone, and `access revoke` needs the workspace as well as the session.
+- Only you can give a session the right to send in Slack, in a terminal outside Karma, by typing the names of the workspace and the session.
+- Slack always uses `~/.karmayoga/slack` and ignores `KARMA_SLACK_HOME`.
+
+### Command line:
+
+- The cleanup list skips installed programs and the servers of VS Code and Cursor.
+- `karma secrets get` asks for your computer password each time before it shows a protected account password or two-step setup key.
+
+### Skills and command help:
+
+- The karma-vdisplay skill changed.
+- The karma-video skill changed.
+- Help changed: karma secrets get, karma slack, karma slack access, karma slack catch-up, karma slack channels, karma slack delete, karma slack dm-open, karma slack dms, karma slack edit, karma slack file, karma slack login, karma slack mark-read, karma slack mentions, karma slack outbox, karma slack react, karma slack read, karma slack reply, karma slack search, karma slack secret, karma slack selftest, karma slack send, karma slack show, karma slack status, karma slack thread, karma slack unreads, karma slack user, karma slack users, karma slack workspace, karma vdisplay, karma vdisplay windows, karma vdisplay move, karma whatsapp, karma whatsapp send.
+
+### Known issues:
+
+- Answering an agent’s question from WhatsApp is new and has had little testing. If your reply does nothing, answer the question in the app.
+- Recording a call with the ffmpeg that Karma brings is new too. Make a short test recording before an important call.
+- `--engine karma`, Karma’s own engine for 3D films, is experimental. Blender stays the default, and nothing changes unless you add the option.
+- The engine works only on a Mac with Metal. On Linux or with `--remote`, leave the option off. On a Mac with an M3 Pro, the desk and the street below take about 40 seconds and one minute for each picture.
+- It is slow at full size. On an Intel Mac with a Radeon Pro 5300M, one 1920 × 1080 picture takes about three minutes for a desk with two lamps and about six and a half minutes for a street with 18 lamps, so a film takes many hours. Use `--draft` for a quick look and Blender for the finished film.
+- Reflections on a wet road still flicker a little from picture to picture. They are softer than Blender’s, and the fine glitter in puddles is missing.
+- The engine refuses some scenes, such as animated characters and scripted models, and says why. `karma video frame --help` lists the limits. Use Blender for those scenes.
+
 ## 0.8.1
 
 ### Messages and sessions:
